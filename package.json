@@ -54,8 +54,10 @@
   },
   "type": "module",
   "overrides": {
-    "miniflare": {
-      "sharp": "0.35.4"
-    }
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    },
+    "fflate@<0.7.5": "0.7.5",
+    "workerd@1.20261201.1": "1.20261207.1"
   }
 }

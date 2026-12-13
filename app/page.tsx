@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   type Journal,
+  type MoodEntry,
   waterTotal,
   type Task,
   type Habit,
@@ -340,7 +341,7 @@ const todayHabits =
       setMsg(message);
     }
   }
-  function saveMood(mood: string) {
+  function saveMood(mood: MoodEntry["mood"]) {
   const moods = j.moods ?? [];
   void save(
     {

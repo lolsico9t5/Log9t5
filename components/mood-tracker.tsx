@@ -1,8 +1,10 @@
 "use client";
 
+import type { MoodEntry } from "@/lib/journal";
+
 type Props = {
   mood: string;
-  saveMood: (mood: string) => void;
+  saveMood: (mood: MoodEntry["mood"]) => void;
 };
 
 export default function MoodTracker({

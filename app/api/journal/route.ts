@@ -60,6 +60,7 @@ export async function PUT(req: Request) {
   } catch {
     return new Response(null, { status: 400 });
   }
+  if (!body || typeof body !== "object") return new Response(null, { status: 400 });
   const { revision, envelope } = body;
   if (
     typeof revision !== "number" ||

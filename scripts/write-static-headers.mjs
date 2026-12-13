@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const guide = readFileSync(new URL("../public/readme.html", import.meta.url), "utf8");
+const guide = readFileSync(new URL("../public/readme.html", import.meta.url), "utf8").replace(/\r\n?/g, "\n");
 const hashes = (tag) =>
   [...guide.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "g"))]
     .map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`)

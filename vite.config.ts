@@ -45,11 +45,9 @@ export default defineConfig(async ({ command }) => {
 
   return {
     server: {
-      // Allow the current HTTPS Cloudflare Quick Tunnel during phone testing.
-      allowedHosts: [
-        ".trycloudflare.com",
-        "terminal.local",
-      ],
+      // For phone testing, allow only the active tunnel via Vite's
+      // __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS environment variable.
+      allowedHosts: ["terminal.local"],
       ...(managedLinux ? { host: "0.0.0.0" } : {}),
       ...(isCodexSeatbeltSandbox
         ? { watch: { useFsEvents: false, usePolling: true } }
