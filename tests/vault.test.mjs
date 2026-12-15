@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createVault, unlock, unlockWithRecovery, rewrapPassphrase, isEnvelope } from "../lib/vault.ts";
+import { createVault, unlock, unlockWithRecovery, rewrapPassphrase, isEnvelope } from "../lib/vault.js";
 
 const journal = { tasks: [{ title: "Run 5 km" }], note: "naïve café ✓" };
 
@@ -44,4 +44,17 @@ test("recovery can set a new passphrase, old one stops working", async () => {
   await assert.rejects(() => unlock(r.envelope, "correct horse battery"));
   assert.deepEqual((await unlock(r.envelope, "brand new passphrase")).journal, journal);
   assert.deepEqual((await unlockWithRecovery(r.envelope, recoveryKey)).journal, journal);
+});
+
+test("rejects incomplete encrypted records and extra plaintext fields", async () => {
+  const { envelope } = await createVault("correct horse battery", journal);
+  for (const change of [
+    { ct: "invalid" },
+    { iv: "AA==" },
+    { kdf: { ...envelope.kdf, salt: "" } },
+    { pass: { ...envelope.pass, ct: "" } },
+    { note: "private journal entry" },
+  ]) {
+    assert.equal(isEnvelope({ ...envelope, ...change }), false);
+  }
 });

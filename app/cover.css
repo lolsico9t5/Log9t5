@@ -7,9 +7,9 @@ a {
 .l7 {
   background: var(--level7);
 }
-/* The heatmap number stays legible at every level of the yellow scale. */
+/* The heatmap number stays legible at every level of the green scale. */
 .monthDay:is(.l1, .l2, .l3, .l4, .l5) {
-  color: #171712;
+  color: #101b14;
 }
 .monthDay:is(.l6, .l7) {
   color: white;
@@ -628,7 +628,7 @@ a {
   }
 }
 
-/* Yellow is reserved for actions, the active date, and checked progress. */
+/* Amber is reserved for actions, the active date, and checked progress. */
 .primary,
 .primary:hover {
   background: var(--marker);

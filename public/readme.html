@@ -20,24 +20,24 @@
     <style>
       :root {
         color-scheme: light dark;
-        --paper: light-dark(#fdfdfb, #10110f);
-        --panel: light-dark(#fff, #191b18);
-        --ink: light-dark(#252620, #f5f5f1);
-        --sub: light-dark(#55594f, #bcbcb6);
-        --line: light-dark(#d8dad1, #41413d);
-        --accent: light-dark(#262622, #f3f3ef);
-        --highlight: #f4cd54;
-        --soft: light-dark(#faf2d3, #34301b);
-        --edge: light-dark(#868680, #83837d);
-        --level0: light-dark(#eee, #222);
-        --level1: light-dark(#fff4bb, #413c28);
-        --level2: light-dark(#ffe886, #5f5122);
-        --level3: light-dark(#ffda32, #806b24);
-        --level4: light-dark(#d4b433, #a58a28);
-        --level5: light-dark(#a58a1a, #d1af2f);
-        --level6: light-dark(#756214, #efca35);
-        --level7: light-dark(#453b12, #ffe575);
-        --sans: "Segoe UI", Arial, sans-serif;
+        --paper: light-dark(#f7f8fa, #191a1b);
+        --panel: light-dark(#ffffff, #282828);
+        --ink: light-dark(#202124, #f2f2f2);
+        --sub: light-dark(#57606a, #b2b5b8);
+        --line: light-dark(#dee1e5, #414345);
+        --accent: light-dark(#262626, #f1f1f1);
+        --highlight: light-dark(#ffa116, #ffa116);
+        --soft: light-dark(#fff3dd, #42351f);
+        --edge: light-dark(#858b91, #85898d);
+        --level0: light-dark(#ebeced, #393b3d);
+        --level1: light-dark(#d5f0df, #253e32);
+        --level2: light-dark(#b0e5c6, #24513a);
+        --level3: light-dark(#80d5a1, #286845);
+        --level4: light-dark(#4fbd7b, #2c8552);
+        --level5: light-dark(#269856, #33a360);
+        --level6: light-dark(#147641, #51bf78);
+        --level7: light-dark(#07592f, #79dc96);
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         --mono: ui-monospace, Consolas, monospace;
         font: 100%/1.58 var(--sans);
         background: var(--paper);
@@ -501,16 +501,7 @@
   <body>
     <header>
       <span class="brand"
-        ><svg viewBox="0 0 48 48" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M3 10c8 0 14 3 19 9v23c-6-6-12-9-19-9zM26 18c5-8 11-13 19-16v23c-7 3-13 8-19 16z"
-          />
-          <path
-            fill="#ffda32"
-            d="M34 14.5c1.8-1.8 3.8-3.5 6-5v10l-3.2-.4-2.8 4.3z"
-          /></svg
-        >UPA</span
+        ><img src="icons/journal-mark.svg" width="32" height="32" alt="">UPA</span
       ><a
         id="openJournal"
         href="/#Today"
@@ -619,7 +610,7 @@
       <section id="workflows">
         <h2>Using the journal</h2>
         <p class="phoneNavigation">
-          On a phone, the bottom bar opens Today, Workouts, Meals and Heatmaps.
+          On a phone, the bottom bar opens Today, Workouts, Meals and Progress.
           Tap More for Tasks, Habits, Water, Steps or Settings. Your daily tasks
           are also on Today.
         </p>
@@ -714,7 +705,7 @@
         <details class="workflow">
           <summary>Activity maps and trends</summary>
           <p>
-            In Heatmaps, switch between the master map, a category and a
+            In Progress, switch between the master map, a category and a
             specific habit, task, exercise, food or supplement. Water and
             Supplements also have their own category maps. Tap a date for its
             entries. The phone layout starts with a monthly calendar and offers
@@ -752,8 +743,7 @@ npm run dev</code></pre>
         </div>
         <p>
           The bundled USDA food catalogue and on-device photo classifier work
-          without API keys. The first photo scan downloads the classifier (about
-          21 MB) and its runtime. The unsigned preview is ready for local
+          without API keys. The first scan downloads the fruit and vegetable model (19 MB) and its runtime. A dish scan also loads a 21 MB model. The unsigned preview is ready for local
           journal entries.
         </p>
         <details class="workflow detail">
@@ -800,13 +790,13 @@ npm run build</code></pre>
       <section id="project">
         <h2>Project files</h2>
         <p>
-          React and TypeScript render the interface. Vinext serves the app
+          React and JavaScript render the interface. Vinext serves the app
           through a Cloudflare Worker. The account API stores a revisioned
           journal in D1.
         </p>
         <dl class="files">
           <div>
-            <dt><code>app/page.tsx</code></dt>
+            <dt><code>app/page.jsx</code></dt>
             <dd>
               Journal screens and navigation, including direct links such as
               <code>/#Gym</code> and <code>/#Progress</code>.
@@ -821,9 +811,9 @@ npm run build</code></pre>
             </dd>
           </div>
           <div>
-            <dt><code>lib/journal.ts</code></dt>
+            <dt><code>lib/journal.js</code></dt>
             <dd>
-              Journal types, scheduling rules, streaks, activity aggregation and
+              Scheduling rules, streaks, activity aggregation and
               meal totals.
             </dd>
           </div>
@@ -836,8 +826,7 @@ npm run build</code></pre>
           <div>
             <dt><code>lib/foods-usda.json</code></dt>
             <dd>
-              5,431 foods with published energy values from USDA FoodData
-              Central.
+              5,431 survey foods, plus 7,793 reference foods in foods-sr.json, from USDA FoodData Central.
             </dd>
           </div>
           <div>
@@ -861,7 +850,7 @@ npm run build</code></pre>
       </section>
     </main>
     <footer>
-      <span>Food data: USDA FoodData Central, FNDDS 2021–2023.</span><a href="#maps">Back to heatmap</a>
+      <span>Food data: USDA FoodData Central, FNDDS 2021–2023 and SR Legacy.</span><a href="#maps">Back to heatmap</a>
     </footer>
     <script>
       if (location.protocol === "http:" || location.protocol === "https:") {

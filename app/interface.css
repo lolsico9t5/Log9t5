@@ -1,0 +1,124 @@
+/* Shared surfaces and type for the journal, its cover, and account screens. */
+.shell, .frontDoor { background: var(--paper); }
+.shell .topbar, .bottomNav, .masthead { background: var(--white); }
+.shell .pageHead h1, .accountSheet h1 {
+  font: 650 clamp(1.65rem, 2.5vw, 2.2rem)/1.16 var(--display);
+  letter-spacing: -.035em;
+}
+.frontCopy h1 {
+  max-width: 15ch;
+  font: 650 clamp(2.3rem, 4.5vw, 4.25rem)/1.05 var(--display);
+  letter-spacing: -.045em;
+}
+h2, .sectionHead h2 { font-family: var(--display); letter-spacing: -.018em; }
+.frontCopy .standfirst { color: var(--sub); max-width: 37ch; }
+.shell .dateLine, .folioLabel, .monthNames span, .weekNames, .legend, .heatFoot,
+.weekBand span, .walkTotal {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.frontIndex, .frontFoot { border-color: var(--line); }
+.journalSpread, .accountSheet, .firstList .panel, .shell .heatPanel,
+.shell .dashboardGrid .panel, .shell .panel, .shell .logPanel, .walkingSheet, .trendPanel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.shell .panel, .shell .logPanel, .shell .heatPanel, .shell .dashboardGrid .panel {
+  padding: clamp(14px, 2vw, 22px);
+}
+.shell .pageHead { border: 0; padding-bottom: 0; }
+.shell .sidebarNav .navItem { border-radius: 6px; }
+.solidLink, .primary, .moodChoices button { border-radius: 6px; }
+.moodChoices {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+}
+.moodChoices button { background: var(--side); color: var(--sub); }
+.moodChoices button[aria-pressed="true"] {
+  background: var(--soft); color: var(--ink); border-color: var(--marker);
+}
+.todayCalendar { min-width: 0; margin-bottom: 14px; }
+.todayCalendar .heatPanel { margin-bottom: 4px; }
+.heatPanel .cell { aspect-ratio: 1; border-radius: 3px; }
+.heatPanel .cell.current, .monthDay.current { outline: 2px solid var(--focus); outline-offset: 1px; }
+.calendarStreak { display: inline-block; margin-inline-start: 14px; color: var(--sub); }
+.calendarStreak b { color: var(--ink); }
+.heatFoot { align-items: baseline; flex-wrap: wrap; font-size: .875rem; color: var(--sub); }
+.heatFoot b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.legend i { border-radius: 2px; }
+.journalTotals { margin: 10px 0 0; }
+.journalTotals div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.journalTotals div + div { border-top: 1px solid var(--line); }
+.journalTotals dt { color: var(--sub); }
+.journalTotals dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.growthRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.growthPanel { text-align: center; }
+.growthPanel h2 { font-size: 1rem; }
+@media (max-width: 760px) {
+  .frontCopy h1 { font-size: clamp(2.15rem, 8vw, 3rem); }
+  .shell .pageHead h1 { font-size: 1.7rem; }
+  .heatFoot { gap: 8px; }
+  .growthRow { gap: 8px; }
+}
+
+
+.shell aside .navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shell aside .navItem svg { color: var(--sub); }
+.shell aside .navItem.active svg { color: var(--focus); }
+@media (max-width: 760px) {
+  .bottomNav .navItem {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: .76rem;
+  }
+}
+
+/* The task list comes first on every screen size. */
+.agendaLayout { display:grid; grid-template-columns:minmax(0, 1.7fr) minmax(280px, 1fr); gap:16px; align-items:start; margin-bottom:16px; }
+.agendaCard, .weekCard, .dailyReview { min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--white); padding:20px; }
+.agendaHead, .agendaLinks button, .agendaProgress { display:flex; align-items:center; gap:12px; }
+.agendaHead, .agendaLinks button { justify-content:space-between; }
+.agendaHead button, .agendaEmpty button { display:inline-flex; align-items:center; gap:6px; }
+.agendaEmpty { margin-top:18px; border-top:1px solid var(--line); padding-top:18px; }
+.agendaEmpty p { margin-bottom:12px; color:var(--sub); }
+.agendaProgress { margin:12px 0; font-size:.875rem; color:var(--sub); }
+.agendaProgress progress { width:5rem; height:6px; accent-color:var(--chart); }
+.agendaHabits { border-top:1px solid var(--line); margin-top:14px; padding-top:12px; }
+.agendaHabits h3 { color:var(--sub); font-size:.875rem; }
+.agendaLayout .weekBand { margin:14px 0 10px; border:0; gap:2px; }
+.agendaLayout .weekBand button { min-width:0; flex-direction:column; align-items:center; gap:3px; padding:5px 0; border:0; border-radius:6px; }
+.agendaLayout .weekBand b { font-size:.95rem; }
+.agendaLayout .weekBand span { font-family:inherit; font-size:.72rem; }
+.agendaLayout .weekBand button.selected { background:var(--soft); color:var(--ink); box-shadow:inset 0 -2px var(--marker); }
+.agendaLayout .weekBand .selected span { color:var(--ink); }
+.agendaLinks button { width:100%; padding:8px 0; border:0; border-top:1px solid var(--line); background:transparent; color:var(--ink); border-radius:0; }
+.agendaLinks button:hover { color:var(--focus); }
+.dailyReview summary { cursor:pointer; font-weight:600; }
+.dailyReview[open] summary { margin-bottom:14px; }
+@media(max-width:960px) {
+  .agendaLayout { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .agendaCard, .weekCard, .dailyReview { padding:16px; }
+  .agendaLinks { display:flex; gap:20px; }
+}
+
+.overviewSection { border-top:1px solid var(--line); padding:12px 0 4px; margin-top:12px; }
+.overviewSection h3 button { display:flex; align-items:center; justify-content:space-between; width:100%; padding:4px 0; border:0; background:transparent; font:inherit; text-align:left; }
+.overviewSection p, .overviewSection small { margin:5px 0; }
+.activityDirectory { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:10px; }
+.activityDirectory a { display:flex; align-items:center; gap:12px; padding:18px; border:1px solid var(--line); border-radius:8px; background:var(--white); color:var(--ink); text-decoration:none; }
+.activityDirectory a:hover { background:var(--hover); }
+.activityDirectory a svg:last-child { margin-left:auto; }
+.calendarSummary { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 15px; margin:10px 0 14px; color:var(--sub); font-size:.9rem; }
+.calendarSummary strong { color:var(--ink); font-size:1.35rem; }
+.calendarSummary .calendarStreak { margin:0; }
+.calendarFilters summary { cursor:pointer; font-size:.9rem; color:var(--sub); padding:8px 0; }
+.yearMonths { display:flex; gap:clamp(7px, 0.75vw, 12px); min-width:740px; padding:3px; }
+.yearMonth { min-width:0; flex-basis:0; }
+.monthGrid { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); grid-template-rows:repeat(7,auto); gap:3px; }
+.heatPanel .monthGrid .cell { min-width:0; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:1; }
+.monthCaption { display:block; text-align:center; margin-top:7px; font-size:.8rem; color:var(--sub); }

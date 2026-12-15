@@ -2,7 +2,7 @@
   --mono: ui-monospace, Consolas, monospace;
   color: var(--ink);
   background: var(--paper);
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--display);
   font-size: 100%;
   font-synthesis: none;
 }
@@ -981,7 +981,7 @@ summary {
 }
 
 .pageHead h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--display);
   font-weight: 400;
   letter-spacing: -0.058em;
 }
