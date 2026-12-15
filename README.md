@@ -1,5 +1,7 @@
 # Log95 · Daily journal
 
+1step4ward
+
 Log95 keeps daily tasks, habits, workouts, meals, walks, water and a personal supplement checklist under one date. Open a previous day to see the workout you did, the weight you used and the entries you recorded around it.
 
 [Read the interactive guide](public/readme.html)
