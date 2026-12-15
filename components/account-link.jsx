@@ -1,17 +1,17 @@
 import { CircleUserRound } from "lucide-react";
-export function AccountLink({ mode, email }) {
-  const title = mode === "local" ? "Sign in" : "Account";
+export function AccountLink({ email }) {
+  const title = "Profile";
   return (
     <a
       className="accountLink"
-      href="/login"
+      href="#Profile"
       aria-label={title}
       title={email ?? title}
     >
       <CircleUserRound size={18} aria-hidden="true" />
       <span>
         <strong>{title}</strong>
-        {mode === "account" && email && <small>{email}</small>}
+
       </span>
     </a>
   );

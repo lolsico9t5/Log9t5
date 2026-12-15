@@ -1,28 +1,16 @@
 import Link from "next/link";
-import { Wordmark, ThemeSwitch } from "@/components/identity";
+import { redirect } from "next/navigation";
+import { Wordmark } from "@/components/identity";
 import { LoginAction } from "@/components/login-action";
 import { getAccount, accountOrigin } from "@/lib/account";
-
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Account · Log95" };
-
-export default async function Login({ searchParams }) {
-  const user = await getAccount();
-  const error = (await searchParams)?.error;
-  return (
-    <div className="frontDoor">
-      <header className="masthead"><Wordmark home /><ThemeSwitch /></header>
-      <main className="accountPage">
-        <section className="accountSheet">
-          <h1>{user ? "Your account" : "Sign in to Log95"}</h1>
-          <p>{user ? user.email : "Use your account to open your journal on another device."}</p>
-          {error && <p role="alert">Sign-in did not finish. Please try again.</p>}
-          {user && <Link className="solidLink" href="/#Today">Open my journal</Link>}
-          {accountOrigin() ? <LoginAction signedIn={!!user} /> :
-            <p>Account sign-in is currently unavailable. You can keep a journal on this device.</p>}
-          {!user && <Link className="underLink" href="/#Today">Use this device journal</Link>}
-        </section>
-      </main>
-    </div>
-  );
+export const metadata = { title: "Sign in · Log95" };
+export default async function Login({searchParams}) {
+  if (await getAccount()) redirect("/");
+  return <main className="entryPage"><section className="entrySheet">
+    <Wordmark /><h1>Your daily journal</h1><p>Plan your tasks, log a meal and see how your week is going.</p>
+    {(await searchParams)?.error && <p role="alert">Sign-in was interrupted. Please try again.</p>}
+    {accountOrigin() ? <LoginAction /> : <p>Sign-in is temporarily unavailable.</p>}
+    <footer><Link href="/privacy">Privacy</Link> · <a href="mailto:log95.support@gmail.com">Contact support</a></footer>
+  </section></main>;
 }

@@ -28,7 +28,7 @@ The [standalone HTML guide](public/readme.html) includes a sample week with cate
 
 ### Sign in
 
-Open **Menu** and choose **Sign in** or **Account** to reach the account page. Choose **Continue with Google**. Your email appears on the account page. Without signing in, the journal stays on this device only.
+Open **Menu** and choose **Sign in** or **Account** to reach the account page. Choose **Continue with Google**. Your email appears on the account page. The journal opens after Google sign-in.
 
 ### Add Log95 to your home screen
 
@@ -43,13 +43,13 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed in the terminal. The unsigned local preview saves entries in the browser's local storage. Export a JSON backup from Settings before clearing browser data.
+Open the local URL printed in the terminal. Configure a development Google client and local D1 before opening the journal. Export a JSON backup from Settings before clearing browser data.
 
 ## Where to edit the app
 
 | To change | Start here |
 | --- | --- |
-| A journal screen | [components/screens](components/screens) for Today, Habits, Meals, Progress and Settings. [app/page.jsx](app/page.jsx) connects the screens, navigation and editors. |
+| A journal screen | [components/screens](components/screens) for Today, Habits, Meals, Progress and Settings. [components/journal-app.jsx](components/journal-app.jsx) connects the screens, navigation and editors. |
 | What counts toward a streak or heatmap | [lib/journal.js](lib/journal.js) |
 | How the journal is saved and unlocked | [components/use-journal.js](components/use-journal.js) and [lib/vault.js](lib/vault.js) |
 | Colors and type | [app/palette.css](app/palette.css) and [app/globals.css](app/globals.css) |
@@ -68,21 +68,13 @@ React components use JavaScript with JSX. Run `npm run dev` and open the local U
 
 ## Privacy and encryption
 
-Your journal is encrypted in the browser before it is saved. New journal saves contain an encrypted document. Browser preferences and save metadata are stored separately. JSON exports are readable copies.
+Google sign-in opens an account journal. The Worker uses a dedicated master secret to derive an AES-GCM encryption key for each account. The service can decrypt these records. Encrypted downloadable backups use a separate password. A readable export contains private entries.
 
-- **Passphrase.** The first time you open the journal you choose a passphrase (at least 10 characters). It never leaves your device. A key is derived from it with PBKDF2-SHA256 (600,000 rounds).
-- **Data key.** A random 256-bit key encrypts the journal with AES-256-GCM, using a fresh random nonce for every save. That key is stored only in wrapped form: once under your passphrase and once under a recovery key.
-- **Recovery key.** Shown once, right after you set the passphrase. It is the only way back in if you forget the passphrase. Nobody, including whoever runs the site, can reset or recover it for you.
-- **Auto-lock.** The journal locks after 10 minutes without use, or after 3 minutes in the background. The unlocked key lives in memory only.
-- **Older journals.** An entry set saved before encryption existed is encrypted the first time you set a passphrase.
-
-What encryption does not cover: your email address, the time of each save, and the size of the journal are visible to the server. The optional cloud photo analyzer sends the photo to OpenAI when you choose it, and the optional USDA lookup sends the search text to USDA. The on-device photo analyzer sends nothing.
-
-Signed-in storage uses a Cloudflare D1 database bound as `DB`. The server derives the journal owner from the authenticated identity, stores the encrypted envelope, and uses a revision number so one session cannot silently overwrite another. A conflict prompts a reload. Settings provides a JSON export and erases journal contents on request.
+Existing passphrase-protected records require a one-time unlock and consent to migrate. The original table and local device copy are retained. See [Upgrade and recovery](UPGRADE.md) before switching production.
 
 ### Set up Google sign-in
 
-Create a Google OAuth web client. Register the exact callback URL `https://YOUR-DOMAIN/api/auth/callback/google`. Set `AUTH_URL` to the public HTTPS origin. Store `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and a random `AUTH_SECRET` of at least 32 bytes in the Worker environment. Set `JOURNAL_DATABASE_ID` to the production D1 database ID before running `npm run build`. Bind that database as `DB` and apply the SQL migration in `drizzle/` before opening sign-in. For local testing use an ignored `.dev.vars` and a registered localhost callback.
+Create a Google OAuth web client. Register the exact callback URL `https://YOUR-DOMAIN/api/auth/callback/google`. Set `AUTH_URL` to the public HTTPS origin. Store `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and a random `AUTH_SECRET` of at least 32 bytes in the Worker environment. Set `JOURNAL_DATABASE_ID` to the production D1 database ID before running `npm run build`. Set a separate 32-byte Base64 `JOURNAL_MASTER_KEY`. Bind that database as `DB` and apply both SQL files in `drizzle/` in numerical order before opening sign-in. For local testing use an ignored `.dev.vars` and a registered localhost callback.
 
 Each Google account has its own journal. Existing browser journals still use their original storage and encryption keys. For an existing hosted journal, an administrator must verify ownership of both identities and migrate its D1 owner to the new Google subject before first sign-in. Back up the database first. Never link records based on email alone.
 
@@ -91,6 +83,7 @@ For the local database:
 ```sh
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_brave_micromax.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_account_journals.sql
 npm run dev
 ```
 
@@ -116,6 +109,7 @@ Initialize a **new** database once with the command below. An existing database 
 
 ```powershell
 npx wrangler d1 execute DB --remote --config dist/server/wrangler.json --file drizzle/0000_brave_micromax.sql
+npx wrangler d1 execute DB --remote --config dist/server/wrangler.json --file drizzle/0001_account_journals.sql
 ```
 
 Configure the Google web client as described above. Generate a session secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Enter each value when Wrangler prompts. Use the public HTTPS origin for AUTH_URL.
@@ -125,6 +119,7 @@ npx wrangler secret put AUTH_URL --config dist/server/wrangler.json
 npx wrangler secret put GOOGLE_CLIENT_ID --config dist/server/wrangler.json
 npx wrangler secret put GOOGLE_CLIENT_SECRET --config dist/server/wrangler.json
 npx wrangler secret put AUTH_SECRET --config dist/server/wrangler.json
+npx wrangler secret put JOURNAL_MASTER_KEY --config dist/server/wrangler.json
 npx wrangler deploy --config dist/server/wrangler.json
 ```
 
@@ -133,7 +128,7 @@ Visit the public HTTPS address. Sign in, add a test entry, sign out, then sign i
 ## Security notes
 
 - **Headers.** Every page response carries a Content-Security-Policy with a per-request script nonce, plus `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security`, `Cross-Origin-*` and `Permissions-Policy`. Static files get the same set from `public/_headers`, which `npm run build` regenerates. Page scripts may only come from this site. The browser loads assets from the journal site. Optional food services run through the server.
-- **APIs.** Journal writes must come from this site and use JSON. The optional photo endpoint accepts an image upload. The journal API accepts only a well-formed encrypted envelope. Photo analysis and the USDA fallback need a signed-in user so strangers cannot spend your API keys.
+- **APIs.** Journal writes must come from this site and use JSON. The optional photo endpoint accepts an image upload. The journal API validates journal fields and encrypts account records before storage. Photo analysis and the USDA fallback need a signed-in user so strangers cannot spend your API keys.
 - **Identity.** Auth.js verifies Google sign-in and protects the session cookie. The app uses the verified account ID to look up the journal.
 - **Dependencies.** `npm audit` reports no known issues in production dependencies. Run `npm audit` before each release.
 - **Secrets.** Keep keys in the hosting environment or an untracked `.dev.vars` file. Never commit them.

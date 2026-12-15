@@ -9,10 +9,11 @@ const foodSchema = z.object({
 
 });
 const source = "USDA FoodData Central";
-async function lookup(q, signedIn) {
+async function lookup(q, user) {
   const builtIn = searchCatalogue(q);
   // The paid USDA key is only used for signed-in requests so strangers cannot spend it.
-  if (builtIn.length || !cfg.USDA_API_KEY || !signedIn) return builtIn;
+  if (builtIn.length || !cfg.USDA_API_KEY || !user) return builtIn;
+  if (!(await cfg.FOOD_LOOKUPS.limit({key:user.userId})).success) return builtIn;
   const url = new URL("https://api.nal.usda.gov/fdc/v1/foods/search");
   url.searchParams.set("api_key", cfg.USDA_API_KEY);
   url.searchParams.set("query", q);
@@ -40,15 +41,16 @@ async function lookup(q, signedIn) {
 }
 export async function GET(req) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
-  const signedIn = !!(await getAccount());
+  const user = await getAccount();
+  if (!user) return new Response(null, { status: 401 });
   const q = new URL(req.url).searchParams.get("q")?.trim().slice(0, 150);
   if (!q)
     return Response.json({
-      photo: !!cfg.OPENAI_API_KEY && signedIn,
+      photo: !!cfg.OPENAI_API_KEY && !!user,
       search: true,
     });
   try {
-    return Response.json({ items: await lookup(q, signedIn) });
+    return Response.json({ items: await lookup(q, user) });
   } catch {
     return Response.json(
       { error: "Food search failed. Try again or enter the food manually." },
@@ -60,7 +62,8 @@ export async function POST(req) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
   // Photo analysis spends the owner's OpenAI key and sends the image to OpenAI:
   // signed-in users only.
-  if (!(await getAccount())) return new Response(null, { status: 401 });
+  const user = await getAccount();
+  if (!user) return new Response(null, { status: 401 });
   if (!cfg.OPENAI_API_KEY)
     return Response.json(
       { error: "Photo analysis is unavailable." },
@@ -71,6 +74,7 @@ export async function POST(req) {
       { error: "Choose an image smaller than 4 MB." },
       { status: 413 },
     );
+  if (!(await cfg.FOOD_PHOTOS.limit({key:user.userId})).success) return Response.json({error:"Photo limit reached. Try again in a minute."},{status:429});
   const file = (await req.formData()).get("photo");
   if (
     !(file instanceof File) ||

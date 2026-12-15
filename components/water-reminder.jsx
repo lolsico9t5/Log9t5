@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Bell, BellOff } from "lucide-react";
-const storageKey = "upa-water-reminder-v1";
+
 const initial = {
   enabled: false,
   minutes: 30,
@@ -9,7 +9,7 @@ const initial = {
   next: 0,
   due: false,
 };
-function read(fallback) {
+function read(storageKey, fallback) {
   try {
     const raw = localStorage.getItem(storageKey);
     if (!raw) return initial;
@@ -27,19 +27,23 @@ function read(fallback) {
     return fallback;
   }
 }
-export function useWaterReminder(active) {
+export function useWaterReminder(active, owner) {
+  const storageKey = "log95-water-" + owner;
   const [alarm, setAlarm] = useState(initial);
   const current = useRef(initial);
   const audio = useRef(null);
-  function write(value) {
-    current.current = value;
-    setAlarm(value);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(value));
-    } catch {
-      /* Keep the timer usable for this visit. */
-    }
-  }
+  const write = useCallback(
+    (value) => {
+      current.current = value;
+      setAlarm(value);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(value));
+      } catch {
+        /* Keep the timer usable for this visit. */
+      }
+    },
+    [storageKey],
+  );
   function prepareAudio() {
     try {
       audio.current ??= new AudioContext();
@@ -50,7 +54,7 @@ export function useWaterReminder(active) {
   }
   useEffect(() => {
     function sync() {
-      const value = read(current.current);
+      const value = read(storageKey, current.current);
       current.current = value;
       setAlarm(value);
     }
@@ -60,14 +64,14 @@ export function useWaterReminder(active) {
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  }, [storageKey]);
   useEffect(() => {
     if (!active || !alarm.enabled) return;
     let timer;
     function schedule() {
       clearTimeout(timer);
       if (document.hidden) return;
-      const value = read(current.current);
+      const value = read(storageKey, current.current);
       if (!value.enabled) return;
       if (value.next > Date.now()) {
         timer = setTimeout(schedule, value.next - Date.now());
@@ -106,7 +110,7 @@ export function useWaterReminder(active) {
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [active, alarm.enabled, alarm.next, alarm.sound]);
+  }, [active, alarm.enabled, alarm.next, alarm.sound, storageKey, write]);
   return {
     alarm,
     configure(minutes, sound) {
@@ -121,10 +125,15 @@ export function useWaterReminder(active) {
       });
     },
     stop() {
-      write({ ...read(current.current), enabled: false, next: 0, due: false });
+      write({
+        ...read(storageKey, current.current),
+        enabled: false,
+        next: 0,
+        due: false,
+      });
     },
     dismiss() {
-      const value = read(current.current);
+      const value = read(storageKey, current.current);
       if (value.enabled)
         write({
           ...value,
@@ -167,11 +176,7 @@ export function ReminderSettings({ reminder }) {
           />
         </label>
         <label className="check">
-          <input
-            type="checkbox"
-            name="sound"
-            defaultChecked={alarm.sound}
-          />{" "}
+          <input type="checkbox" name="sound" defaultChecked={alarm.sound} />{" "}
           Play a gentle chime
         </label>
         <div className="logButtons">

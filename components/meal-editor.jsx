@@ -7,6 +7,7 @@ import { Field, DeleteButton } from "./journal-fields";
 export function MealEditor({ initial, j, photo, save, remove }) {
   const [m, set] = useState(structuredClone(initial)),
     [reuse, setReuse] = useState(false),
+    [favorites,setFavorites] = useState(j.prefs.favorites ?? []),
     [error, setError] = useState("");
   const energy = nutrients(m.foods, "kcal");
   function change(p) {
@@ -33,7 +34,7 @@ export function MealEditor({ initial, j, photo, save, remove }) {
           setError("Enter the weight in grams for each matched food.");
           return;
         }
-        save(m, reuse);
+        save(m, reuse, favorites);
       }}
     >
       <div className="formGrid">
@@ -79,7 +80,7 @@ export function MealEditor({ initial, j, photo, save, remove }) {
           </select>
         </Field>
       )}
-      <FoodLookup initialPhoto={photo} onAdd={append} />
+      <FoodLookup favorites={favorites} recent={[...new Set([...j.meals].reverse().flatMap(meal => meal.foods.map(food => food.name)))].slice(0,6)} initialPhoto={photo} onAdd={append} />
       {m.foods.map((f, i) => (
         <fieldset key={i}>
           <legend>Food {i + 1}</legend>
@@ -102,8 +103,10 @@ export function MealEditor({ initial, j, photo, save, remove }) {
               <X size={16} />
             </button>
           </div>
+          {f.name.trim() && <button type="button" aria-pressed={favorites.includes(f.name)} onClick={()=>setFavorites(list=>list.includes(f.name)?list.filter(n=>n!==f.name):[...list,f.name])}>{favorites.includes(f.name)?"Remove favorite":"Favorite food"}</button>}
           {f.basis === "100g" ? (
             <div className="weighedFood">
+              <div className="quickStrip">{[50,100,150,200].map(g => <button type="button" key={g} onClick={()=>edit(i,{quantity:String(g/100)})}>{g} g</button>)}</div>
               <Field title="Weight eaten (g)">
                 <input
                   required

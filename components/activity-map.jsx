@@ -117,6 +117,9 @@ export function Heatmap({
     streak++;
     longestStreak = Math.max(longestStreak, streak);
   }
+  let currentStreak=0;
+  let cursor=state(today).level ? today : shift(today,-1);
+  while(state(cursor).level){currentStreak++;cursor=shift(cursor,-1);}
   function move(e, d) {
     const delta = {
       ArrowLeft: -7,
@@ -176,6 +179,7 @@ export function Heatmap({
                 year: "numeric",
               })}
         </span>
+        <span>Current streak <b>{currentStreak} days</b></span>
         <span className="calendarStreak">
           Longest streak{" "}
           <b>
@@ -183,6 +187,7 @@ export function Heatmap({
           </b>
         </span>
       </div>
+      {master && <p className="muted">Each square counts the selected activity types recorded that day.</p>}
       {master && changeFilters && (
         <details className="calendarFilters">
           <summary>Activities · {chosen.length} selected</summary>

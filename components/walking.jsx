@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Footprints, Play, Pause, Plus, Trash2 } from "lucide-react";
 import { dateKey, id, label, replace } from "@/lib/journal";
 import { Field } from "./journal-fields";
-const draftKey = "upa-walk-draft-v1";
-export function useWalking() {
+export function useWalking(owner) {
+  const draftKey = "log95-walk-" + owner;
   const [draft, setDraft] = useState(null),
     [running, setRunning] = useState(false),
     [pending, setPending] = useState(false),
@@ -33,7 +33,7 @@ export function useWalking() {
       )
         // Restore the saved browser session after hydration.
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        remember(saved);
+        {value.current=saved; setDraft(saved); }
     } catch {}
     return () => {
       // Invalidate any permission request still in flight during unmount.
@@ -41,7 +41,7 @@ export function useWalking() {
       generation.current++;
       stopRef.current();
     };
-  }, []);
+  }, [draftKey]);
   function pause(message = "Paused. Save this walk or resume counting.") {
     generation.current++;
     stopRef.current();

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Camera, Search, Plus } from "lucide-react";
-export function FoodLookup({ initialPhoto, onAdd }) {
+export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
   const [photo, setPhoto] = useState(initialPhoto),
     [cloud, setCloud] = useState(false),
     [file, setFile] = useState(null),
@@ -196,6 +196,8 @@ export function FoodLookup({ initialPhoto, onAdd }) {
           )}
         </div>
       )}
+      {!q && favorites?.length>0 && <div><small>Favorite foods</small><div className="chips">{favorites.map(name=><button type="button" key={name} onClick={()=>searchFor(name)}>{name}</button>)}</div></div>}
+      {!q && recent?.length > 0 && <div><small>Recent searches from your meals</small><div className="chips">{recent.map(name=><button key={name} type="button" onClick={()=>searchFor(name)}>{name}</button>)}</div></div>}
       <label className="foodSearch">
         <Search size={17} />
         <input

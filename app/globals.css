@@ -1405,3 +1405,30 @@ dialog fieldset {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
+
+.entryPage { min-height:100svh; display:grid; place-items:center; padding:20px; background:var(--paper); color:var(--ink); }
+.entrySheet,.profileSheet { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:clamp(20px,4vw,36px); display:grid; gap:16px; }
+.entrySheet { width:min(100%,420px); }
+.entrySheet h1,.profileSheet h2 { font-size:1.55rem; margin:0; }
+.entrySheet p,.profileSheet p { margin:0; color:var(--sub); line-height:1.55; }
+.entrySheet footer { border-top:1px solid var(--line); padding-top:12px; }
+.profileSheet { max-width:620px; }
+.profileSheet header,.quickStrip { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.profileSheet header img,.initial { border-radius:50%; }
+.initial { display:grid; place-items:center; width:64px; height:64px; background:var(--soft); font-size:1.8rem; }
+.glance { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:12px; margin:16px 0; }
+.glance:empty { display:none; }
+.glance span { display:grid; gap:5px; border-left:2px solid var(--marker); padding-left:10px; color:var(--sub); font-size:.875rem; }
+.glance b { color:var(--ink); font-size:1.12rem; }
+.quickStrip { padding-top:14px; border-top:1px solid var(--line); }
+.quickStrip button,.backupControls button,.entrySheet button { min-height:44px; }
+.quickStrip button { padding:0 12px; }
+.backupControls { display:grid; gap:12px; margin:16px 0; min-width:0; }
+.firstVisit { padding:12px 0; }
+.syncStatus { color:var(--sub); font-size:.8rem; }
+@media(max-width:760px) {
+  .bottomNav .navItem,.sidebarNav .navItem,.sideFoot .navItem { min-height:48px; touch-action:manipulation; }
+  .bottomNav { padding-bottom:env(safe-area-inset-bottom); }
+  .profileSheet input,.entrySheet input,.backupControls input { font-size:16px; max-width:100%; }
+  .syncStatus { max-width:80px; }
+}

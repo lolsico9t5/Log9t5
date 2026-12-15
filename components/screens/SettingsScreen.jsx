@@ -1,3 +1,4 @@
+import { JournalBackup } from "@/components/journal-backup";
 import { blank } from "@/lib/journal";
 import { Field } from "@/components/journal-fields";
 import { ThemeSwitch } from "@/components/identity";
@@ -85,8 +86,8 @@ export function SettingsScreen({
             <strong>Email</strong> {email}
           </p>
         )}
-        <a className="underLink" href="/login">
-          {mode === "account" ? "Manage sign-in" : "Sign in to your account"}
+        <a className="underLink" href="#Profile">
+          {mode === "account" ? "Open profile" : "Sign in to your account"}
         </a>
       </Panel>
       <ReminderSettings reminder={reminder} />
@@ -99,29 +100,14 @@ export function SettingsScreen({
           by default. Choosing the optional OpenAI analyzer sends the selected
           photo to OpenAI. Log95 saves the meal details you confirm.
         </p>
+        <JournalBackup j={j} commit={commit} email={email} today={today} />
         <div className="toolbar">
-          <button
-            onClick={() => {
-              const url = URL.createObjectURL(
-                new Blob([JSON.stringify(j, null, 2)], {
-                  type: "application/json",
-                }),
-              );
-              const a = document.createElement("a");
-              a.href = url;
-              a.download = "log95-" + today + ".json";
-              a.click();
-              setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }}
-          >
-            Export journal
-          </button>
           <button
             className="danger"
             onClick={() => {
               if (
                 confirm(
-                  "Permanently erase all of your journal entries, saved routines and preferences?",
+                  "Clear this account journal, including entries, routines and preferences? Earlier migration copies and downloaded backups are kept.",
                 )
               )
                 void commit(blank()).then((ok) => {

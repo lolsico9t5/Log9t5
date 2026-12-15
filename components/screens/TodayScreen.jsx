@@ -22,6 +22,11 @@ export function TodayScreen({
   taskRows,
   habitRows,
   completedTasks,
+  completedHabits,
+  addTask,
+  addMeal,
+  addWater,
+  dismissWelcome,
   work,
   meals,
   mealRow,
@@ -57,6 +62,46 @@ export function TodayScreen({
             </button>
           ) : null}
         </div>
+        {hasEntries ? (
+          <div className="glance" aria-label="Today at a glance">
+            {taskRows.length > 0 && (
+              <span>
+                Tasks
+                <b>
+                  {completedTasks} / {taskRows.length}
+                </b>
+              </span>
+            )}
+            {habitRows.length > 0 && (
+              <span>
+                Habits
+                <b>
+                  {completedHabits} / {habitRows.length}
+                </b>
+              </span>
+            )}
+            {drinks.length > 0 && (
+              <span>
+                Water<b>{waterTotal(j, day)} mL</b>
+              </span>
+            )}
+            {meals.length > 0 && (
+              <span>
+                Meals<b>{meals.length} logged</b>
+              </span>
+            )}
+          </div>
+        ) : null}
+        {!j.prefs.onboardingDone && !hasEntries && (
+          <div className="firstVisit">
+            <strong>Welcome to Log95</strong>
+            <p>
+              Your entries are saved to your Google-linked journal. Start with
+              one task for today.
+            </p>
+            <button onClick={dismissWelcome}>Got it</button>
+          </div>
+        )}
         {!hasEntries && (
           <div className="agendaEmpty">
             <p>
@@ -124,6 +169,13 @@ export function TodayScreen({
             <p>{mood.mood}</p>
           </Section>
         )}
+        <div className="quickStrip" aria-label="Quick add">
+          <button onClick={addTask}>+ Task</button>
+          <button onClick={addMeal}>+ Meal</button>
+          <button disabled={day > today} onClick={addWater}>
+            + 250 mL water
+          </button>
+        </div>
       </section>
       <section className="weekCard">
         <h2>This week</h2>

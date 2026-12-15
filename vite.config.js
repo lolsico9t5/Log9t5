@@ -6,8 +6,7 @@ import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin.js";
 import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
-const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
-  "00000000-0000-4000-8000-000000000000";
+const LOG95_DATABASE_ID = "1b65700e-f45a-48a7-b4e8-8848f3564609";
 const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -19,8 +18,8 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: process.env.JOURNAL_DATABASE_ID || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: "log95-journals",
+          database_id: process.env.JOURNAL_DATABASE_ID || LOG95_DATABASE_ID,
         },
       ]
     : [],
@@ -57,6 +56,11 @@ export default defineConfig(async ({ command }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          preview_urls: false,
+          ratelimits: [
+            {name:"FOOD_LOOKUPS",namespace_id:"951",simple:{limit:30,period:60}},
+            {name:"FOOD_PHOTOS",namespace_id:"952",simple:{limit:5,period:60}},
+          ],
           ...(command === "serve"
             ? {
                 services: [

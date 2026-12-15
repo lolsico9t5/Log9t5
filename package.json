@@ -13,8 +13,8 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern public",
     "db:generate": "drizzle-kit generate --config drizzle.config.js",
     "predev": "node scripts/prepare-food-runtime.mjs && node scripts/write-static-headers.mjs",
-    "prebuild": "node scripts/prepare-food-runtime.mjs && node scripts/write-static-headers.mjs",
-    "test": "node --test tests/vault.test.mjs"
+    "prebuild": "npm run lint && npm test && node scripts/prepare-food-runtime.mjs && node scripts/write-static-headers.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@auth/core": "^0.41.3",
