@@ -94,14 +94,39 @@ npm run dev
 
 ### Deploy to Cloudflare Workers
 
-After configuring the production database and Google credentials above, run the following in the project directory. The dry run packages the Worker and its static files locally.
+From the repository folder in PowerShell, install the packages and sign in to Cloudflare. For a new installation, create a D1 database. For an existing journal, use its existing database ID.
 
-```sh
+```powershell
+npm ci
+npx wrangler login
+npx wrangler d1 create log95-journals
+```
+
+Copy the real database ID from Cloudflare. Set it in the same terminal before each production build.
+
+```powershell
+$env:JOURNAL_DATABASE_ID = "YOUR-DATABASE-ID"
 npm run build
 npx wrangler deploy --config dist/server/wrangler.json --dry-run
 ```
 
-To publish the checked build, run `npx wrangler deploy --config dist/server/wrangler.json`. Open the public HTTPS address and verify Google sign-in, then save and reopen a test journal before inviting users.
+Initialize a **new** database once with the command below. An existing database that already has the journals table can skip this step.
+
+```powershell
+npx wrangler d1 execute DB --remote --config dist/server/wrangler.json --file drizzle/0000_brave_micromax.sql
+```
+
+Configure the Google web client as described above. Generate a session secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Enter each value when Wrangler prompts. Use the public HTTPS origin for AUTH_URL.
+
+```powershell
+npx wrangler secret put AUTH_URL --config dist/server/wrangler.json
+npx wrangler secret put GOOGLE_CLIENT_ID --config dist/server/wrangler.json
+npx wrangler secret put GOOGLE_CLIENT_SECRET --config dist/server/wrangler.json
+npx wrangler secret put AUTH_SECRET --config dist/server/wrangler.json
+npx wrangler deploy --config dist/server/wrangler.json
+```
+
+Visit the public HTTPS address. Sign in, add a test entry, sign out, then sign in again and unlock the journal to confirm the entry is there.
 
 ## Security notes
 

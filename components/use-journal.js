@@ -195,6 +195,7 @@ export function useJournal() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ revision: expectedRevision, envelope: next }),
       });
+      if (r.status === 413) throw Error("Your journal is too large to save. Export a backup from Settings before reducing it.");
       if (r.status === 409)
         throw Error(
           "Another session changed this journal. Reload your records before saving.",

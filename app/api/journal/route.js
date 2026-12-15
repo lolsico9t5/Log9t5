@@ -3,7 +3,8 @@ import { getAccount } from "@/lib/account";
 import { isEnvelope } from "@/lib/vault";
 import { sameOrigin } from "@/lib/request-guard";
 export const dynamic = "force-dynamic";
-const MAX_BYTES = 4_000_000;
+// Leave room for the other columns within D1’s 2 MB row limit.
+const MAX_BYTES = 1_900_000;
 const NO_STORE = { "Cache-Control": "private, no-store" };
 export async function GET() {
   const user = await getAccount();
@@ -51,13 +52,20 @@ export async function PUT(req) {
   if (!user || !env.DB) return new Response(null, { status: 403 });
   if (!(req.headers.get("content-type") ?? "").startsWith("application/json"))
     return new Response(null, { status: 415 });
-  if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES)
-    return new Response(null, { status: 413 });
-  const raw = await req.text();
-  if (raw.length > MAX_BYTES) return new Response(null, { status: 413 });
+  const reader = req.body?.getReader();
+  if (!reader) return new Response(null, { status: 400 });
+  let bytes = 0;
+  const chunks = [];
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes <= MAX_BYTES) chunks.push(value);
+  }
+  if (bytes > MAX_BYTES) return new Response(null, { status: 413 });
   let body;
   try {
-    body = JSON.parse(raw);
+    body = JSON.parse(await new Blob(chunks).text());
   } catch {
     return new Response(null, { status: 400 });
   }
