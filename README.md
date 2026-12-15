@@ -92,6 +92,17 @@ node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1
 npm run dev
 ```
 
+### Deploy to Cloudflare Workers
+
+After configuring the production database and Google credentials above, run the following in the project directory. The dry run packages the Worker and its static files locally.
+
+```sh
+npm run build
+npx wrangler deploy --config dist/server/wrangler.json --dry-run
+```
+
+To publish the checked build, run `npx wrangler deploy --config dist/server/wrangler.json`. Open the public HTTPS address and verify Google sign-in, then save and reopen a test journal before inviting users.
+
 ## Security notes
 
 - **Headers.** Every page response carries a Content-Security-Policy with a per-request script nonce, plus `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security`, `Cross-Origin-*` and `Permissions-Policy`. Static files get the same set from `public/_headers`, which `npm run build` regenerates. Page scripts may only come from this site. The browser loads assets from the journal site. Optional food services run through the server.

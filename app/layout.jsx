@@ -11,7 +11,13 @@ export const metadata = {
   description:
     "A personal logbook for daily plans, training, meals, water and activity heatmaps.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/favicon.svg", apple: "/icons/log95-180.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/icons/log95-tab.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    apple: "/icons/log95-180.png",
+  },
 };
 export default function Layout({ children }) {
   return (
