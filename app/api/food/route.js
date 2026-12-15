@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { searchCatalogue } from "@/lib/food-catalogue";
 import { z } from "zod";
-import { getChatGPTUser } from "@/app/chatgpt-auth";
+import { getAccount } from "@/lib/account";
 import { sameOrigin } from "@/lib/request-guard";
 const cfg = env;
 const foodSchema = z.object({
@@ -40,7 +40,7 @@ async function lookup(q, signedIn) {
 }
 export async function GET(req) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
-  const signedIn = !!(await getChatGPTUser());
+  const signedIn = !!(await getAccount());
   const q = new URL(req.url).searchParams.get("q")?.trim().slice(0, 150);
   if (!q)
     return Response.json({
@@ -60,7 +60,7 @@ export async function POST(req) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
   // Photo analysis spends the owner's OpenAI key and sends the image to OpenAI:
   // signed-in users only.
-  if (!(await getChatGPTUser())) return new Response(null, { status: 401 });
+  if (!(await getAccount())) return new Response(null, { status: 401 });
   if (!cfg.OPENAI_API_KEY)
     return Response.json(
       { error: "Photo analysis is unavailable." },

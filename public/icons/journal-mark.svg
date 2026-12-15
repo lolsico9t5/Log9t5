@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>UPA folded daybook</title>
-  <rect width="64" height="64" rx="15" fill="#202426"/>
-  <path d="M12 15l10 4v18c0 6 4 10 10 10s10-4 10-10v-9l10-4v13c0 12-8 20-20 20s-20-8-20-20z" fill="#f4f3ed"/>
-  <path d="M26 15 51 7v14l-15 5-10 11z" fill="#ffa116"/>
-  <path d="m26 37 10-11-10 3z" fill="#bd6900"/>
-</svg>

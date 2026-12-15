@@ -1,30 +1,34 @@
 "use client";
-import { useEffect, useState } from "react";
-export function LoginAction({ href, signedIn }) {
-  const [leaving, setLeaving] = useState(false);
-  useEffect(() => {
-    const reset = () => setLeaving(false);
-    window.addEventListener("pageshow", reset);
-    return () => window.removeEventListener("pageshow", reset);
-  }, []);
-  return (
-    <div className="accountActions">
-      <a
-        href={href}
-        target="_top"
-        className="solidLink"
-        onClick={(e) => {
-          if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)
-            setLeaving(true);
-        }}
-      >
-        {signedIn ? "Open my journal" : "Open ChatGPT sign-in"}
-      </a>
-      {leaving && (
-        <span role="status">
-          {signedIn ? "Opening your journal…" : "Opening secure sign-in…"}
-        </span>
-      )}
-    </div>
-  );
+import { useState } from "react";
+
+export function LoginAction({ signedIn }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function submit() {
+    setBusy(true);
+    setError("");
+    try {
+      const csrf = await fetch("/api/auth/csrf", { cache: "no-store" });
+      if (!csrf.ok) throw Error();
+      const { csrfToken } = await csrf.json();
+      const action = signedIn ? "signout" : "signin/google";
+      const response = await fetch("/api/auth/" + action, {
+        method: "POST",
+        headers: { "X-Auth-Return-Redirect": "1" },
+        body: new URLSearchParams({ csrfToken, callbackUrl: signedIn ? "/login" : "/#Today" }),
+      });
+      if (!response.ok) throw Error();
+      const { url } = await response.json();
+      window.location.assign(url);
+    } catch {
+      setBusy(false);
+      setError("Could not reach the account service. Please try again.");
+    }
+  }
+  return <div className="accountActions">
+    <button className={signedIn ? "action" : "solidLink"} onClick={submit} disabled={busy}>
+      {busy ? "One moment…" : signedIn ? "Sign out" : "Continue with Google"}
+    </button>
+    {error && <p role="alert">{error}</p>}
+  </div>;
 }

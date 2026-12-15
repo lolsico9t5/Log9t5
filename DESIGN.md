@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: UPA daily journal
+name: Log95 daily journal
 description: A dated checklist for plans, training, meals, water and walking.
 colors:
   ground: "#f7f8fa"
@@ -14,7 +14,7 @@ typography:
     lineHeight: 1.5
 ---
 
-# UPA daily journal
+# Log95 daily journal
 
 ## The page for a date
 
@@ -28,7 +28,7 @@ Use sentence case and familiar verbs such as **Add task**, **Log water** and **S
 
 ## Layout and components
 
-Use the folded U daybook mark in the masthead and account view. Home opens the selected day’s tasks, with one Add task action and a week selector. Inside the app, separate dated rows with fine rules. Use headings for the screen or activity, and reserve compact labels for measurements and controls.
+Use the L95 mark with amber digits and a green check in the masthead and account view. Home opens the selected day’s tasks, with one Add task action and a week selector. Inside the app, separate dated rows with fine rules. Use headings for the screen or activity, and reserve compact labels for measurements and controls.
 
 On phones the bottom bar provides Today, Workouts, Meals, Progress and More. Keep the primary action reachable with a thumb. Give a checkbox its whole row or a generous label target. Place secondary tools and filters close to their records. Keep the calendar and charts within the screen as text grows. The top bar includes Sign in or Account.
 

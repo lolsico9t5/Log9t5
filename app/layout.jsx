@@ -7,10 +7,11 @@ import "./vault.css";
 import "./interface.css";
 import { AppearanceProvider } from "@/components/identity";
 export const metadata = {
-  title: "UPA · Daily journal",
+  title: "Log95 · Daily journal",
   description:
     "A personal logbook for daily plans, training, meals, water and activity heatmaps.",
-  icons: { icon: "/favicon.svg" },
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/favicon.svg", apple: "/icons/log95-180.png" },
 };
 export default function Layout({ children }) {
   return (

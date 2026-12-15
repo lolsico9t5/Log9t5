@@ -1,6 +1,6 @@
-# UPA · Ultimate Productivity App
+# Log95 · Daily journal
 
-UPA keeps daily tasks, habits, workouts, meals, walks, water and a personal supplement checklist under one date. Open a previous day to see the workout you did, the weight you used and the entries you recorded around it.
+Log95 keeps daily tasks, habits, workouts, meals, walks, water and a personal supplement checklist under one date. Open a previous day to see the workout you did, the weight you used and the entries you recorded around it.
 
 [Read the interactive guide](public/readme.html)
 
@@ -26,9 +26,9 @@ The [standalone HTML guide](public/readme.html) includes a sample week with cate
 
 ### Sign in
 
-Open **Menu** and choose **Sign in** or **Account** to reach the account page. The hosted version uses ChatGPT sign-in; choose **Continue with Google** there when your account offers it. Your email appears on the account page. Without signing in, the journal stays on this device only.
+Open **Menu** and choose **Sign in** or **Account** to reach the account page. Choose **Continue with Google**. Your email appears on the account page. Without signing in, the journal stays on this device only.
 
-### Add UPA to your home screen
+### Add Log95 to your home screen
 
 Open the journal in your phone's browser. On iPhone, use Safari's Share menu and choose **Add to Home Screen**. On Android, use Chrome's menu and choose its install or create-shortcut option. Account access and syncing need an internet connection.
 
@@ -60,7 +60,7 @@ React components use JavaScript with JSX. Run `npm run dev` and open the local U
 - **Habits** supports selected days and weekly targets, pauses, archives, current and longest streaks, and date-specific history. Schedule changes take effect from today.
 - **Workouts** records weighted, bodyweight and timed sets. Start from a routine or copy a session, compare previous sets, and save a plan, draft or finished workout. Link a task or habit under session details. A completed linked session contributes one completion per linked activity and date.
 - **Workouts → Supplements** keeps your own named items and a check for each date taken. Today and Workouts share the same checklist. Untick to correct an entry or retire an item to preserve its earlier checks.
-- **Water** records each drink in millilitres. Reminders are optional. Set an interval of 1–1,440 minutes, keep UPA visible, and dismiss the prompt or record 250 mL from it. In-app reminders run while the journal is open. You can switch them off and keep logging manually.
+- **Water** records each drink in millilitres. Reminders are optional. Set an interval of 1–1,440 minutes, keep Log95 visible, and dismiss the prompt or record 250 mL from it. In-app reminders run while the journal is open. You can switch them off and keep logging manually.
 - **Meals** multiplies each food's nutrient values per portion by its portion count. Unreported nutrients remain unknown. Frequently used meals can be saved for reuse.
 - **Progress** shows yearly maps by category, habit, task, exercise, food and supplement. Select a date to inspect its records. Each month has its own group of squares in the year view. The scale counts selected categories with entries on each date. Phones open the heatmap as a monthly calendar with labeled dates. Switch to Year for the full-year view. The week and month summaries count records through the selected date. Settings includes a larger reading size.
 
@@ -78,7 +78,13 @@ What encryption does not cover: your email address, the time of each save, and t
 
 Signed-in storage uses a Cloudflare D1 database bound as `DB`. The server derives the journal owner from the authenticated identity, stores the encrypted envelope, and uses a revision number so one session cannot silently overwrite another. A conflict prompts a reload. Settings provides a JSON export and erases journal contents on request.
 
-To exercise account storage locally, build the Worker, apply the schema to the local D1 emulator once, then run the development server and visit `/signin-with-chatgpt?return_to=/`. Local sign-in supplies a development identity. Local and hosted databases are separate.
+### Set up Google sign-in
+
+Create a Google OAuth web client. Register the exact callback URL `https://YOUR-DOMAIN/api/auth/callback/google`. Set `AUTH_URL` to the public HTTPS origin. Store `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and a random `AUTH_SECRET` of at least 32 bytes in the Worker environment. Set `JOURNAL_DATABASE_ID` to the production D1 database ID before running `npm run build`. Bind that database as `DB` and apply the SQL migration in `drizzle/` before opening sign-in. For local testing use an ignored `.dev.vars` and a registered localhost callback.
+
+Each Google account has its own journal. Existing browser journals still use their original storage and encryption keys. For an existing hosted journal, an administrator must verify ownership of both identities and migrate its D1 owner to the new Google subject before first sign-in. Back up the database first. Never link records based on email alone.
+
+For the local database:
 
 ```sh
 npm run build
@@ -90,7 +96,7 @@ npm run dev
 
 - **Headers.** Every page response carries a Content-Security-Policy with a per-request script nonce, plus `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security`, `Cross-Origin-*` and `Permissions-Policy`. Static files get the same set from `public/_headers`, which `npm run build` regenerates. Page scripts may only come from this site. The browser loads assets from the journal site. Optional food services run through the server.
 - **APIs.** Journal writes must come from this site and use JSON. The optional photo endpoint accepts an image upload. The journal API accepts only a well-formed encrypted envelope. Photo analysis and the USDA fallback need a signed-in user so strangers cannot spend your API keys.
-- **Identity.** The server trusts the identity headers the hosting platform sets (`app/chatgpt-auth.js`). Only deploy behind a platform that strips those headers from outside requests. If you move to your own host, replace this with a verified session such as Google OAuth.
+- **Identity.** Auth.js verifies Google sign-in and protects the session cookie. The app uses the verified account ID to look up the journal.
 - **Dependencies.** `npm audit` reports no known issues in production dependencies. Run `npm audit` before each release.
 - **Secrets.** Keep keys in the hosting environment or an untracked `.dev.vars` file. Never commit them.
 
@@ -104,7 +110,7 @@ Optional server secrets can enable additional food services. `USDA_API_KEY` exte
 
 ## Walking and progress
 
-Open **Steps** or the shortcut on **Today**. Start a walk to count estimated steps using motion samples while the browser is visible. Motion permission and sensor availability vary by phone and browser. Pausing, backgrounding the page or losing samples stops counting. Save the session to the journal. Manual entries add steps for an individual walk. UPA does not read system-wide or historical pedometer data.
+Open **Steps** or the shortcut on **Today**. Start a walk to count estimated steps using motion samples while the browser is visible. Motion permission and sensor availability vary by phone and browser. Pausing, backgrounding the page or losing samples stops counting. Save the session to the journal. Manual entries add steps for an individual walk. Log95 does not read system-wide or historical pedometer data.
 
 The **Progress** chart supports 7- and 30-day windows, previous-period comparisons, and drilldown into the entries for a day. Measures include recorded categories, steps, working sets, water volume and logged calories. Missing meal and walking records remain distinct from measured zero.
 

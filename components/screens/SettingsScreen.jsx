@@ -97,7 +97,7 @@ export function SettingsScreen({
             : "Your entries are saved in this browser on this device. Clearing site data removes them."}{" "}
           An exported JSON file contains readable journal entries. Keep it somewhere private. Photo suggestions run on this device
           by default. Choosing the optional OpenAI analyzer sends the selected
-          photo to OpenAI. UPA saves the meal details you confirm.
+          photo to OpenAI. Log95 saves the meal details you confirm.
         </p>
         <div className="toolbar">
           <button
@@ -109,7 +109,7 @@ export function SettingsScreen({
               );
               const a = document.createElement("a");
               a.href = url;
-              a.download = "upa-" + today + ".json";
+              a.download = "log95-" + today + ".json";
               a.click();
               setTimeout(() => URL.revokeObjectURL(url), 1000);
             }}

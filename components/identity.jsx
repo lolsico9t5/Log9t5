@@ -55,39 +55,17 @@ export function ThemeSwitch({ settings = false }) {
 }
 export function Logomark({ animated = false }) {
   return (
-    <svg className={"upaMark" + (animated ? " animatedMark" : "")} width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
-      <image href="/icons/journal-mark.svg" width="64" height="64" />
+    <svg className={"upaMark" + (animated ? " animatedMark" : "")} width="46" height="32" viewBox="222 233 851 535" aria-hidden="true">
+      <use href="/icons/log95.svg#mark" />
     </svg>
   );
 }
 export function Wordmark({ home = false }) {
   return (
     // eslint-disable-next-line @next/next/no-html-link-for-pages -- The journal uses native hash navigation.
-    <a
-      href="/#Today"
-      className={"wordmark" + (home ? " coverWordmark" : "")}
-      aria-label="UPA home"
-    >
+    <a href="/#Today" className={"wordmark" + (home ? " coverWordmark" : "")} aria-label="Log95 home">
       <Logomark animated={home} />
-      <svg
-        className="upaLettering"
-        viewBox="0 0 82 33"
-        width="63"
-        height="26"
-        fill="currentColor"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M1 2h8v18.2c0 4.6 1.8 6.8 5.6 6.8s5.9-2.2 5.9-6.8V2h6.9v18.4C27.4 28.8 22.8 33 14.4 33 6 33 1 28.6 1 20.4z" />
-        <path
-          fillRule="evenodd"
-          d="M31.5 2h12.3c7.7 0 12.2 3.5 12.2 9.8 0 6.6-4.8 10.4-12.2 10.4h-4.5V32h-7.8zm7.8 5.9v8.4h4.2c3.1 0 4.8-1.6 4.8-4.3s-1.6-4.1-4.8-4.1z"
-        />
-        <path
-          fillRule="evenodd"
-          d="M63.7 2h7L82 32h-8.2l-1.9-5.8H61.7l-2 5.8h-7.6zm-.2 18.6h6.6l-3.2-10.2z"
-        />
-      </svg>
+      <span className="brandName">Log<span>95</span></span>
     </a>
   );
 }

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Learn how to plan a day, log a drink, track a workout and connect those records in the UPA activity calendar."
+      content="Learn how to plan a day, log a drink, track a workout and connect those records in the Log95 activity calendar."
     />
-    <title>UPA · Project guide</title>
+    <title>Log95 · Project guide</title>
     <script>
       try {
         const appearance = localStorage.getItem("upa-appearance-v1");
@@ -501,7 +501,7 @@
   <body>
     <header>
       <span class="brand"
-        ><img src="icons/journal-mark.svg" width="32" height="32" alt="">UPA</span
+        ><img src="icons/log95.svg" width="32" height="32" alt="">Log95</span
       ><a
         id="openJournal"
         href="/#Today"
@@ -513,7 +513,7 @@
         <h1>Using your journal</h1>
         <p>
           After a workout, you might want to know what you lifted, whether you
-          checked off your supplement, or how much water you logged. UPA keeps
+          checked off your supplement, or how much water you logged. Log95 keeps
           those answers under the same date as your tasks, meals and walks.
         </p>
         <nav aria-label="Guide contents">
@@ -623,11 +623,7 @@
               data-route="/login"
               href="/login"
               >account page</a
-            >. Sign in through ChatGPT and choose Continue with Google if your
-            account offers it. Once signed in, the account page shows your email
-            address and your full name when the hosting platform provides it.
-            From there you can open your journal or sign out. A private site may
-            ask you to sign in before loading its cover.
+            >. Choose Continue with Google to open your account journal. You can also keep a journal on this device.
           </p>
         </details>
         <details class="workflow">
@@ -674,7 +670,7 @@
               >Water</a
             >
             and log the amount you drank in millilitres. If you want a reminder,
-            choose an interval from 1 to 1,440 minutes and enable it. Keep UPA
+            choose an interval from 1 to 1,440 minutes and enable it. Keep Log95
             open and visible to receive a prompt. Dismiss it or choose the 250
             mL action to record a drink. Reminders run in an open journal tab.
             Turn them off whenever you want to log water manually.
@@ -750,9 +746,7 @@ npm run dev</code></pre>
           <summary>Exercise signed-in storage locally</summary>
           <p>
             Build the Worker, apply the schema to the local D1 emulator once,
-            then start the development server. Open
-            <code>/signin-with-chatgpt?return_to=/</code> on your local origin
-            to use the development identity.
+            then start the development server. Set up Google sign-in as described in the project README, then visit /login.
           </p>
           <div class="snippet">
             <div class="snippetTop">

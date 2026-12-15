@@ -1,5 +1,5 @@
 {
-  "name": "upa-daily-journal",
+  "name": "log95",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -17,6 +17,7 @@
     "test": "node --test tests/vault.test.mjs"
   },
   "dependencies": {
+    "@auth/core": "^0.41.3",
     "@mediapipe/tasks-vision": "0.10.32",
     "drizzle-orm": "0.45.2",
     "lucide-react": "^1.31.0",

@@ -1,12 +1,12 @@
 import { env } from "cloudflare:workers";
-import { getChatGPTUser } from "@/app/chatgpt-auth";
+import { getAccount } from "@/lib/account";
 import { isEnvelope } from "@/lib/vault";
 import { sameOrigin } from "@/lib/request-guard";
 export const dynamic = "force-dynamic";
 const MAX_BYTES = 4_000_000;
 const NO_STORE = { "Cache-Control": "private, no-store" };
 export async function GET() {
-  const user = await getChatGPTUser();
+  const user = await getAccount();
   if (!user) return Response.json({ mode: "local" }, { headers: NO_STORE });
   if (!env.DB)
     return Response.json(
@@ -47,7 +47,7 @@ export async function GET() {
 }
 export async function PUT(req) {
   if (!sameOrigin(req)) return new Response(null, { status: 403 });
-  const user = await getChatGPTUser();
+  const user = await getAccount();
   if (!user || !env.DB) return new Response(null, { status: 403 });
   if (!(req.headers.get("content-type") ?? "").startsWith("application/json"))
     return new Response(null, { status: 415 });

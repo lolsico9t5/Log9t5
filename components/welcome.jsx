@@ -70,7 +70,7 @@ export function Welcome({ day, onOpenToday, mode, email }) {
         </nav>
       </main>
       <footer className="frontFoot">
-        <span>UPA, a personal journal</span>
+        <span>Log95, a personal journal</span>
         <a href="/readme.html">How the journal works</a>
       </footer>
     </div>

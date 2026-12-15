@@ -117,7 +117,7 @@ export function useWalking() {
       const hidden = () => {
         if (document.hidden)
           pause(
-            "Paused when UPA left the screen. Your count is ready to save.",
+            "Paused when Log95 left the screen. Your count is ready to save.",
           );
       };
       const lost = window.setInterval(() => {
@@ -136,7 +136,7 @@ export function useWalking() {
         window.removeEventListener("pagehide", hidden);
       };
       setRunning(true);
-      setNotice("Counting estimated steps while UPA is visible.");
+      setNotice("Counting estimated steps while Log95 is visible.");
     } catch (e) {
       setNotice(
         e instanceof Error
