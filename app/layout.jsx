@@ -2,8 +2,6 @@ import "./palette.css";
 import "./globals.css";
 import "./edition.css";
 import "./cover.css";
-import "./spread.css";
-import "./vault.css";
 import "./interface.css";
 import { AppearanceProvider } from "@/components/identity";
 export const metadata = {

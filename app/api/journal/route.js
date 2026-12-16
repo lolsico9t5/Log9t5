@@ -111,9 +111,9 @@ export async function PUT(req) {
     const result =
       revision === 0
         ? await env.DB.prepare(
-            "INSERT INTO account_journals(owner,revision,document) SELECT ?,1,? WHERE COALESCE((SELECT revision FROM journals WHERE owner=?),0)=? ON CONFLICT(owner) DO NOTHING",
+            "INSERT INTO account_journals(owner,revision,document) SELECT ?,1,? WHERE COALESCE((SELECT revision FROM journals WHERE owner=?),0)=? AND NOT EXISTS (SELECT 1 FROM password_accounts WHERE id=? AND journal_owner IS NOT NULL) ON CONFLICT(owner) DO NOTHING",
           )
-            .bind(user.userId, document, user.userId, legacyRevision)
+            .bind(user.userId, document, user.userId, legacyRevision, user.userId)
             .run()
         : await env.DB.prepare(
             "UPDATE account_journals SET revision=revision+1,document=? WHERE owner=? AND revision=?",
