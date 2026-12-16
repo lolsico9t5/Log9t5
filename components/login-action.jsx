@@ -8,6 +8,10 @@ export function LoginAction({ signedIn }) {
     setBusy(true);
     setError("");
     try {
+      const clear = await fetch("/api/account/logout", {
+        method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+      });
+      if (!clear.ok) throw Error();
       const csrf = await fetch("/api/auth/csrf", { cache: "no-store" });
       if (!csrf.ok) throw Error();
       const { csrfToken } = await csrf.json();

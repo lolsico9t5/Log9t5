@@ -7,7 +7,7 @@ import { issueEmailToken, consumeEmailToken } from "../lib/account-tokens.js";
 test("email proof expires, is single-use, and invalidates earlier sessions", async () => {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(readFileSync(new URL("../drizzle/0002_password_accounts.sql", import.meta.url), "utf8"));
-  sqlite.exec("INSERT INTO password_accounts VALUES ('account:one','one@example.test','pending',NULL,1,1)");
+  sqlite.exec("INSERT INTO password_accounts(id,email,password_hash,created_at) VALUES ('account:one','one@example.test','pending',1)");
   const db = {
     prepare(sql) {
       return { bind(...args) {

@@ -58,6 +58,8 @@ export default defineConfig(async ({ command }) => {
           ...localBindingConfig,
           preview_urls: false,
           ratelimits: [
+            {name:"ACCOUNT_MAIL_GLOBAL",namespace_id:"953",simple:{limit:20,period:60}},
+            {name:"ACCOUNT_MAIL_ADDRESS",namespace_id:"954",simple:{limit:1,period:60}},
             {name:"FOOD_LOOKUPS",namespace_id:"951",simple:{limit:30,period:60}},
             {name:"FOOD_PHOTOS",namespace_id:"952",simple:{limit:5,period:60}},
           ],

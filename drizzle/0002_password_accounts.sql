@@ -4,11 +4,15 @@ CREATE TABLE IF NOT EXISTS password_accounts (
   password_hash TEXT NOT NULL,
   verified_at INTEGER,
   session_version INTEGER NOT NULL DEFAULT 1,
+  journal_owner TEXT UNIQUE,
+  full_name TEXT NOT NULL DEFAULT '',
+  picture TEXT,
   created_at INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS account_email_tokens (
   digest TEXT PRIMARY KEY NOT NULL,
   account_id TEXT NOT NULL REFERENCES password_accounts(id) ON DELETE CASCADE,
+  session_version INTEGER NOT NULL,
   purpose TEXT NOT NULL CHECK (purpose IN ('verify', 'reset')),
   expires_at INTEGER NOT NULL,
   used_at INTEGER

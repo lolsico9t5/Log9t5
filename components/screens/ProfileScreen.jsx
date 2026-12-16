@@ -1,3 +1,4 @@
+import { PasswordForm } from "@/components/password-form";
 import { useState } from "react";
 import { ThemeSwitch } from "@/components/identity";
 import { LoginAction } from "@/components/login-action";
@@ -69,6 +70,7 @@ export function ProfileScreen({ user, j, commit, events, today }) {
         </label>
         <button className="action">Save name</button>
       </form>
+      {user.method === "google" && <details><summary>Link a password account</summary><p>First create and verify a password account with the same email. Link it before adding entries to that account.</p><PasswordForm mode="link" /></details>}
       <ThemeSwitch settings />
       <LoginAction signedIn />
     </section>
