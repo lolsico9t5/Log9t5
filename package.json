@@ -20,6 +20,7 @@
     "@auth/core": "^0.41.3",
     "@mediapipe/tasks-vision": "0.10.32",
     "drizzle-orm": "0.45.2",
+    "log95-mailer": "npm:nodemailer@10.6.7",
     "lucide-react": "^1.31.0",
     "next": "16.5.1",
     "next-themes": "^0.4.6",
