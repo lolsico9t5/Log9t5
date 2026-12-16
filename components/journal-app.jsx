@@ -722,7 +722,7 @@ export default function JournalApp({user}) {
           </div>
           <div className="topActions">
             <span role="status" className="syncStatus">{busy ? "Saving…" : error ? "Check save status" : savedAt ? "Saved " + savedAt.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : ""}</span>
-            <AccountLink email={email} />
+            <AccountLink email={email} picture={user.picture} name={j.prefs.displayName || user.fullName} />
             <ThemeSwitch />
             {page !== "Today" && <button
               className="primary"

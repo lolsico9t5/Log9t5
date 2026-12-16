@@ -1432,3 +1432,28 @@ dialog fieldset {
   .profileSheet input,.entrySheet input,.backupControls input { font-size:16px; max-width:100%; }
   .syncStatus { max-width:80px; }
 }
+.publicHome{min-height:100dvh;display:grid;grid-template-columns:240px minmax(0,1fr)}
+.publicSidebar{padding:32px 24px;border-right:1px solid var(--line)}
+.publicSidebar nav{display:grid;gap:22px;margin:48px 0}
+.publicSidebar p{color:var(--sub);font-size:14px}
+.publicMain{padding:24px 40px;max-width:1200px;width:100%;margin:auto}
+.publicMain>header{display:flex;justify-content:flex-end;align-items:center;gap:24px}
+.publicAction{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;background:#ffa116;color:#242424}
+.publicIntro{max-width:700px;padding:72px 0 48px}
+.publicIntro>span{font-size:12px;letter-spacing:.1em;color:#ffa116}
+.publicIntro h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:16px 0}
+.publicIntro p,.publicFeatures p,.publicJournal p{line-height:1.7;color:var(--sub)}
+.publicIntro .publicAction{margin-top:12px}
+.publicFeatures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.publicFeatures article{padding:24px 0;border-top:1px solid var(--line)}
+.publicFeatures svg{color:#ffa116}.publicFeatures h2{font-size:18px;margin:16px 0 8px}
+.publicJournal{padding:32px 0;max-width:650px}
+.publicMain footer{display:flex;gap:24px;padding:24px 0}
+.profileControl{position:relative}.profileControl img{border-radius:50%;object-fit:cover}
+.profilePanel{position:absolute;right:0;top:calc(100% + 12px);width:min(340px,calc(100vw - 32px));z-index:100;background:var(--paper,#282828);color:inherit;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 12px 35px #0004}
+.profilePanel header{display:flex;gap:12px;align-items:center;padding-right:16px}
+.profilePanel small{display:block;overflow-wrap:anywhere;margin-top:6px}
+.profilePanel nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.profilePanel nav a{padding:14px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.profileClose{position:absolute;right:8px;top:8px;padding:6px}
+@media(max-width:700px){.publicHome{grid-template-columns:1fr}.publicSidebar{padding:16px 20px;border-right:0;border-bottom:1px solid var(--line)}.publicSidebar nav,.publicSidebar p{display:none}.publicMain{padding:20px}.publicIntro{padding:40px 0}.publicFeatures{grid-template-columns:1fr}.publicMain>header{gap:16px}}
