@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleUserRound, X } from "lucide-react";
 import { LoginAction } from "./login-action";
-export function AccountLink({ email, picture, name }) {
+import { PasswordForm } from "./password-form";
+export function AccountLink({ email, picture, name, method }) {
   const [open,setOpen]=useState(false);
   const root=useRef(null);
   const trigger=useRef(null);
@@ -25,7 +26,9 @@ export function AccountLink({ email, picture, name }) {
       <header>{avatar}<div><strong>{name || "My profile"}</strong><small>{email}</small></div></header>
       <nav aria-label="Account shortcuts" onClick={()=>setOpen(false)}>
         <a href="#Profile">My profile</a><a href="#Checklist">My tasks</a><a href="#Progress">Progress</a><a href="#Settings">Settings and backups</a>
-      </nav><LoginAction signedIn />
+      </nav>
+      {method === "google" && <details><summary>Link an email account</summary><p>Use the password for your verified Log95 account with this same email address.</p><PasswordForm mode="link" /></details>}
+      <LoginAction signedIn />
     </section>}
   </div>;
 }
