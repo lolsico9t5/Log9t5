@@ -1,3 +1,8 @@
+import { randomBytes } from "node:crypto";
+import { allowAccountRequest } from "@/lib/account-limits";
+import { tokenDigest, verifyPassword } from "@/lib/passwords";
+import { sendAccountEmail } from "@/lib/account-mail";
+import { blank } from "@/lib/journal";
 import { env } from "cloudflare:workers";
 import { getAccount } from "@/lib/account";
 import { sameOrigin } from "@/lib/request-guard";
@@ -53,6 +58,26 @@ export async function GET() {
   }
 }
 
+function eraseCodeKey(owner,revision,code) {
+  return tokenDigest(JSON.stringify(["erase",owner,revision,code]));
+}
+
+export async function POST(req) {
+  if (!sameOrigin(req)) return reply({},403);
+  const user = await getAccount();
+  if (user?.method !== "google") return reply({},403);
+  try {
+    if (!await allowAccountRequest(env.DB,"erase-mail:"+user.userId,1,60) ||
+        !await allowAccountRequest(env.DB,"erase-mail-total",200,86400)) return reply({error:"Please wait before requesting another code."},429);
+    const row = await env.DB.prepare("SELECT revision FROM account_journals WHERE owner=?").bind(user.userId).first();
+    if (!row) return reply({error:"No saved journal to erase."},409);
+    const code = randomBytes(8).toString("hex");
+    await env.DB.prepare("INSERT INTO account_request_limits(key,count,expires_at) VALUES (?,1,?)").bind(eraseCodeKey(user.userId,row.revision,code),Date.now()+600000).run();
+    await sendAccountEmail(env,user.email,"erase",code);
+    return reply({ok:true});
+  } catch {return unavailable();}
+}
+
 export async function PUT(req) {
   if (!sameOrigin(req)) return reply({}, 403);
   const user = await getAccount();
@@ -96,10 +121,24 @@ export async function PUT(req) {
       422,
     );
   try {
+    const clearing = body.eraseProof !== undefined || (revision > 0 && !parsed.data.prefs.displayName &&
+      Object.values(parsed.data).filter(Array.isArray).every(entries => !entries.length));
+    if (clearing) {
+      const proof = body.eraseProof;
+      if (typeof proof !== "string" || !proof.length || proof.length > 128) return reply({error:"Confirm your identity to erase this journal."},403);
+      if (!await allowAccountRequest(env.DB,"erase:"+user.userId,8,600)) return reply({error:"Too many attempts. Try again in ten minutes."},429);
+      if (user.method === "password") {
+        const row = await env.DB.prepare("SELECT password_hash FROM password_accounts WHERE id=? AND verified_at IS NOT NULL").bind(user.accountId).first();
+        if (!await verifyPassword(proof,row?.password_hash)) return reply({error:"Incorrect Log95 password."},403);
+      } else {
+        const result = await env.DB.prepare("DELETE FROM account_request_limits WHERE key=? AND expires_at>?").bind(eraseCodeKey(user.userId,revision,proof),Date.now()).run();
+        if (result.meta.changes !== 1) return reply({error:"Invalid or expired confirmation code."},403);
+      }
+    }
     const document = encryptJournal(
       env.JOURNAL_MASTER_KEY,
       user.userId,
-      parsed.data,
+      clearing ? journalSchema.parse(blank()) : parsed.data,
     );
     if (
       revision === 0 &&

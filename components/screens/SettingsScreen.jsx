@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { PasswordInput } from "../password-input";
 import { JournalBackup } from "@/components/journal-backup";
 import { blank } from "@/lib/journal";
 import { Field } from "@/components/journal-fields";
@@ -13,8 +15,24 @@ export function SettingsScreen({
   reminder,
   today,
   commit,
-  setMsg,
+  setMsg, method,
 }) {
+  const [erasing,setErasing] = useState(false);
+  const [proof,setProof] = useState("");
+  const [notice,setNotice] = useState("");
+  const [working,setWorking] = useState(false);
+  async function startErase() {
+    setWorking(true);
+    setNotice("");
+    try {
+      if (method === "google") {
+        const result = await fetch("/api/journal", {method:"POST",headers:{"content-type":"application/json"},body:"{}"});
+        if (!result.ok) throw Error((await result.json()).error || "Could not send the confirmation code.");
+      }
+      setErasing(true);
+    } catch (err) {setNotice(err.message);}
+    finally {setWorking(false);}
+  }
   return (
     <>
       <Panel title="Journal preferences">
@@ -101,26 +119,24 @@ export function SettingsScreen({
           photo to OpenAI. Log95 saves the meal details you confirm.
         </p>
         <JournalBackup j={j} commit={commit} email={email} today={today} />
-        <div className="toolbar">
-          <button
-            className="danger"
-            onClick={() => {
-              if (
-                confirm(
-                  "Clear this account journal, including entries, routines and preferences? Earlier migration copies and downloaded backups are kept.",
-                )
-              )
-                void commit(blank()).then((ok) => {
-                  if (ok) {
-                    reminder.stop();
-                    setMsg("Journal cleared");
-                  }
-                });
-            }}
-          >
-            Erase journal data
-          </button>
-        </div>
+        {erasing ? <form onSubmit={async event => {
+          event.preventDefault();
+          setWorking(true);
+          try {
+            if (await commit(blank(),proof)) {
+              reminder.stop();
+              setMsg("Journal cleared");
+            } else setNotice("Could not erase the journal. Check your confirmation and try again.");
+          } finally {setWorking(false);setProof("");}
+        }}>
+          <p>This clears all entries, routines and preferences. Download a backup first if you want to keep them.</p>
+          <label className="field">{method === "password" ? "Current Log95 password" : "Confirmation code sent to your Google email"}
+            <PasswordInput required maxLength={128} autoComplete={method === "password" ? "current-password" : "one-time-code"} value={proof} onChange={e => setProof(e.target.value)}/>
+          </label>
+          <button className="danger" disabled={working}>Confirm journal erasure</button>
+          <button type="button" disabled={working} onClick={() => {setErasing(false);setProof("");}}>Cancel</button>
+        </form> : <button className="danger" disabled={working} onClick={startErase}>Erase journal data</button>}
+        <p role="status">{notice}</p>
       </Panel>
     </>
   );

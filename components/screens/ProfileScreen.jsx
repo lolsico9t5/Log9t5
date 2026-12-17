@@ -1,3 +1,4 @@
+import { CircleUserRound } from "lucide-react";
 import { useState } from "react";
 import { ThemeSwitch } from "@/components/identity";
 import { LoginAction } from "@/components/login-action";
@@ -51,21 +52,17 @@ export function ProfileScreen({ user, j, commit, events, today }) {
   return (
     <section className="profileSheet">
       <header>
-        {j.prefs.profilePhoto || user.picture ? (
+        {j.prefs.profilePhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={j.prefs.profilePhoto || user.picture}
+            src={j.prefs.profilePhoto}
             alt=""
             width="64"
             height="64"
             referrerPolicy="no-referrer"
           />
         ) : (
-          <span className="initial">
-            {(j.prefs.displayName || user.fullName || user.email)
-              .slice(0, 1)
-              .toUpperCase()}
-          </span>
+          <CircleUserRound size={64} aria-hidden="true" />
         )}
         <div>
           <h2>{j.prefs.displayName || user.fullName || "My profile"}</h2>
@@ -107,7 +104,7 @@ export function ProfileScreen({ user, j, commit, events, today }) {
         <label className="field">
           <span>Display name</span>
           <input
-            maxLength={80}
+            required pattern=".*\S.*" maxLength={80}
             value={name}
             onChange={(e) => setName(e.target.value)}
           />

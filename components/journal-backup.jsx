@@ -1,4 +1,5 @@
 "use client";
+import { PasswordInput } from "./password-input";
 import { useState } from "react";
 import { backup, readBackup } from "@/lib/journal-format";
 import { createVault, isEnvelope, unlock } from "@/lib/vault";
@@ -43,8 +44,7 @@ export function JournalBackup({ j, commit, email, today }) {
       </button>
       <label className="field">
         <span>Backup password</span>
-        <input
-          type="password"
+        <PasswordInput
           autoComplete="off"
           value={pass}
           onChange={(e) => setPass(e.target.value)}

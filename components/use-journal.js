@@ -9,7 +9,6 @@ export function useJournal(user) {
   const [legacy, setLegacy] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [savedAt, setSavedAt] = useState(null);
   const version = useRef(0);
   const previous = useRef(0);
   const writing = useRef(false);
@@ -44,7 +43,7 @@ export function useJournal(user) {
     void load();
   }, [load]);
 
-  async function commit(next) {
+  async function commit(next, eraseProof) {
     if (writing.current || mode !== "account") return false;
     writing.current = true;
     setBusy(true);
@@ -58,6 +57,7 @@ export function useJournal(user) {
           revision: version.current,
           legacyRevision: previous.current,
           journal: next,
+          eraseProof,
         }),
       });
       if (response.status === 401)
@@ -68,7 +68,6 @@ export function useJournal(user) {
       version.current = data.revision;
       set(next);
       setLegacy(null);
-      setSavedAt(new Date());
       return true;
     } catch (err) {
       setError(err.message);
@@ -87,6 +86,5 @@ export function useJournal(user) {
     load,
     error,
     busy,
-    savedAt,
   };
 }

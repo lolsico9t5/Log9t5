@@ -20,10 +20,10 @@ export function AccountLink({ email, picture, name }) {
     ? <img src={picture} alt="" width="36" height="36" referrerPolicy="no-referrer" />
     : <CircleUserRound size={30} aria-hidden="true" />;
   return <div className="profileControl" ref={root}>
-    <button ref={trigger} className="accountLink" aria-label="Open profile" aria-expanded={open} aria-controls="profile-panel" onClick={()=>setOpen(!open)}>{avatar}<span>Profile</span></button>
+    <button ref={trigger} className="accountLink" aria-label="Open profile" aria-expanded={open} aria-controls="profile-panel" onClick={()=>setOpen(!open)}>{avatar}</button>
     {open && <section className="profilePanel" id="profile-panel" aria-label="Your account">
       <button className="profileClose" aria-label="Close profile" onClick={()=>{setOpen(false);trigger.current?.focus();}}><X size={18}/></button>
-      <header>{avatar}<div><strong>{name || "My profile"}</strong><small>{email}</small></div></header>
+      <header>{avatar}<div><strong>{name || "Profile"}</strong><small>{email}</small></div></header>
       <nav aria-label="Account shortcuts" onClick={()=>setOpen(false)}>
         <a href="#Checklist"><ListChecks/>My tasks</a><a href="#Progress"><ChartNoAxesColumn/>Progress</a><a href="#Water"><Droplets/>Water</a>
       </nav>

@@ -8,7 +8,7 @@ import {
   streak,
   replace,
 } from "@/lib/journal";
-import { Heatmap } from "@/components/activity-map";
+
 import { Quick } from "../journal-controls";
 
 export function HabitsScreen({
@@ -164,7 +164,6 @@ export function HabitsScreen({
                   {h.archived ? "Restore" : "Archive"}
                 </button>
               </div>
-              <Heatmap j={j} day={day} mode={h.id} openDay={openDay} />
             </section>
           );
         })}

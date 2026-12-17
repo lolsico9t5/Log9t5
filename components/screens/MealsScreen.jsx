@@ -1,6 +1,6 @@
 import { Plus, Camera } from "lucide-react";
 import { id } from "@/lib/journal";
-import { Heatmap } from "@/components/activity-map";
+
 import { Quick, Panel } from "../journal-controls";
 
 export function MealsScreen({
@@ -76,7 +76,6 @@ export function MealsScreen({
             ))}
         </Panel>
       )}
-      <Heatmap j={j} day={day} mode="Food" openDay={openDay} />
     </>
   );
 }

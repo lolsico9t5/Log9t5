@@ -10,7 +10,7 @@ import { Panel, Quick, Tick } from "@/components/journal-controls";
 import { useState, useEffect, useMemo, useRef } from "react";
 
 import {
-  CircleUserRound, LayoutGrid, Smile, ListChecks, Repeat2, Dumbbell, Utensils, Droplets, Footprints, ChartNoAxesColumn, Settings, Ellipsis,
+  CircleUserRound, LayoutGrid, Smile, ListChecks, Repeat2, Dumbbell, Utensils, Droplets, Footprints, ChartNoAxesColumn, Settings, Ellipsis, Pill,
   Bell,
   Plus,
   CalendarDays,
@@ -42,7 +42,7 @@ import {
 import { Modal, PlannerForm } from "@/components/journal-fields";
 import { WorkoutEditor, workoutBlank } from "@/components/workout-editor";
 import { MealEditor } from "@/components/meal-editor";
-import { Heatmap } from "@/components/activity-map";
+
 import { Wordmark, ThemeSwitch } from "@/components/identity";
 import { AccountLink } from "@/components/account-link";
 import { ProfileScreen } from "@/components/screens/ProfileScreen";
@@ -91,14 +91,13 @@ function openJournalSection(section) {
 }
 
 export default function JournalApp({user}) {
-  const {j,mode,email,busy,error,commit,load,legacy,savedAt} = useJournal(user);
+  const {j,mode,email,busy,error,commit,load,legacy} = useJournal(user);
   const [page, setPage] = useState("Today"),
     [day, setDay] = useState(""),
     [dialog, setDialog] = useState(null),
     [menu, setMenu] = useState(false),
     [filter, setFilter] = useState("Selected day"),
     [q, setQ] = useState(""),
-    [map, setMap] = useState("Master"),
     [summary, setSummary] = useState("Week"),
     [msg, setMsg] = useState("");
   const menuPanel = useRef(null);
@@ -195,6 +194,19 @@ export default function JournalApp({user}) {
   }, [menu]);
   if (!day || mode === "loading") return <JournalLoading />;
   if (legacy) return <main className="entryPage"><Migration value={legacy} onAccept={commit} error={error} email={email} /></main>;
+  if (mode === "account" && !j.prefs.displayName?.trim()) return <main className="entryPage">
+    <div className="entryBrand"><Wordmark /></div>
+    <form className="entrySheet" onSubmit={async event => {
+      event.preventDefault();
+      const displayName = new FormData(event.currentTarget).get("displayName").trim();
+      if (displayName) await commit({...j, prefs: {...j.prefs, displayName}});
+    }}>
+      <h1>What should we call you?</h1>
+      <label className="field">Display name<input name="displayName" autoComplete="nickname" required maxLength={80} pattern={".*\\S.*"} defaultValue={user.fullName || ""}/></label>
+      <button className="primary" disabled={busy}>Continue to my day</button>
+      {error && <p role="alert">{error}</p>}
+    </form>
+  </main>;
   const dayEvents = events.get(day),
     tasks = j.tasks.filter((t) => scheduled(t.schedule, t.date, day)),
     habits = j.habits.filter((h) => habitDue(h, day)),
@@ -688,7 +700,7 @@ export default function JournalApp({user}) {
           {["Today", "Activities", "Checklist", "Habits"].map(navItem)}
           <small>My logs</small>
           {["Gym", "Food", "Water", "Steps", "Mood"].map(navItem)}
-          <button className="navItem" onClick={openSupplements}>Supplements</button>
+          <button className="navItem" onClick={openSupplements}><Pill size={19} aria-hidden="true" />Supplements</button>
           <small>History</small>
           {navItem("Progress")}
         </nav>
@@ -721,8 +733,8 @@ export default function JournalApp({user}) {
             <span className="crumbPrefix">My journal</span>
           </div>
           <div className="topActions">
-            <span role="status" className="syncStatus">{busy ? "Saving…" : error ? "Check save status" : savedAt ? "Saved " + savedAt.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : ""}</span>
-            <AccountLink email={email} picture={j.prefs.profilePhoto || user.picture} name={j.prefs.displayName || user.fullName} />
+            <span role="status" className="syncStatus">{busy ? "Saving…" : error ? "Check save status" : ""}</span>
+            <AccountLink email={email} picture={j.prefs.profilePhoto} name={j.prefs.displayName || user.fullName} />
             <ThemeSwitch />
             {page !== "Today" && <button
               className="primary"
@@ -790,7 +802,7 @@ export default function JournalApp({user}) {
                 <nav className="activityDirectory" aria-label="Activity sections">
                   {["Checklist", "Habits", "Gym", "Food", "Water", "Steps", "Gym/Supplements", "Mood"].map(route => {
                     const supplement = route === "Gym/Supplements";
-                    const Icon = supplement ? ListChecks : sectionIcons[route];
+                    const Icon = supplement ? Pill : sectionIcons[route];
                     return <a key={route} href={"#" + route}><Icon size={19} /><strong>{supplement ? "Supplements" : pageNames[route]}</strong><ChevronRight size={16} /></a>;
                   })}
                 </nav>
@@ -816,7 +828,6 @@ export default function JournalApp({user}) {
                     </select>
                   </div>
                   {taskDirectory()}
-                  <Heatmap j={j} day={day} mode="Tasks" openDay={openDay} />
                 </>
               )}
               {page === "Habits" && (
@@ -852,12 +863,6 @@ export default function JournalApp({user}) {
               {page === "Gym" && gymSupplements && (
                 <>
                   <SupplementList j={j} day={day} save={commit} />
-                  <Heatmap
-                    j={j}
-                    day={day}
-                    mode="Supplements"
-                    openDay={openDay}
-                  />
                 </>
               )}
               {page === "Gym" && !gymSupplements && (
@@ -975,7 +980,6 @@ export default function JournalApp({user}) {
                         )}
                     </Panel>
                   )}
-                  <Heatmap j={j} day={day} mode="Gym" openDay={openDay} />
                 </>
               )}
               {page === "Food" && (
@@ -998,19 +1002,15 @@ export default function JournalApp({user}) {
                     <WaterLog j={j} day={day} save={commit} />
                     <ReminderSettings reminder={reminder} />
                   </div>
-                  <Heatmap j={j} day={day} mode="Water" openDay={openDay} />
                 </>
               )}
               {page === "Steps" && (
                 <>
                   <Walking j={j} day={day} tracker={tracker} commit={commit} />
-                  <Heatmap j={j} day={day} mode="Steps" openDay={openDay} />
                 </>
               )}
               {page === "Progress" && (
                 <ProgressScreen
-                  map={map}
-                  setMap={setMap}
                   j={j}
                   sessions={sessions}
                   day={day}
@@ -1024,7 +1024,7 @@ export default function JournalApp({user}) {
               )}
               {page === "Profile" && <ProfileScreen user={user} j={j} commit={commit} events={events} today={today} />}
               {page === "Settings" && (
-                <SettingsScreen
+                <SettingsScreen method={user.method}
                   j={j}
                   save={save}
                   mode={mode}

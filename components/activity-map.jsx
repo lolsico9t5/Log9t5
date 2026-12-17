@@ -2,26 +2,18 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Grid2X2 } from "lucide-react";
 import {
-  activity,
+  completions, scheduled,
   asDate,
   dates,
   dateKey,
   shift,
-  categories,
   habitDue,
-  habitSchedule,
   label,
-  scopeCategory,
-  scopeName,
-  scopeMatch,
 } from "@/lib/journal";
 export function Heatmap({
   j,
   day,
-  mode,
-  compact = false,
   openDay,
-  changeFilters,
 }) {
   const [year, setYear] = useState(Number(day.slice(0, 4))),
     [focus, setFocus] = useState(day),
@@ -59,8 +51,7 @@ export function Heatmap({
     setYear(d.getFullYear());
     setMonth(d.getMonth());
   }
-  const events = useMemo(() => activity(j), [j]),
-    today = dateKey();
+  const today = dateKey();
   const days = useMemo(() => dates(year + "-01-01", year + "-12-31"), [year]);
   const months = useMemo(
     () =>
@@ -77,31 +68,15 @@ export function Heatmap({
       }),
     [year],
   );
-  const habit = j.habits.find((h) => h.id === mode),
-    master = mode === "Master";
-  const chosen = master ? j.prefs.categories : [scopeCategory(j, mode)];
+  const doneTasks = useMemo(() => new Set(completions(j,"tasks").map(c => c.id + "/" + c.occurrence)), [j]);
+  const doneHabits = useMemo(() => new Set(completions(j,"habits").map(c => c.id + "/" + c.date)), [j]);
   function state(d) {
-    const eventsDay = events.get(d);
-    const n = chosen.filter((c) =>
-      eventsDay?.[c]?.some((e) => scopeMatch(j, mode, e.id)),
-    ).length;
-    if (d > today) return { level: 0, status: "Future" };
-    if (n)
-      return {
-        level: master ? n : 4,
-        status: master
-          ? n + " of " + chosen.length + " categories active"
-          : "Recorded",
-      };
-    if (habit) {
-      if (habit.pauses.some((p) => p.from <= d && (!p.until || d < p.until)))
-        return { level: 0, status: "Paused" };
-      if (!habitDue(habit, d)) return { level: 0, status: "Unscheduled" };
-      if (habitSchedule(habit, d).kind === "weekly")
-        return { level: 0, status: "Weekly target" };
-      return { level: 0, status: d < today ? "Missed" : "Scheduled" };
-    }
-    return { level: 0, status: "No activity" };
+    if (d > today) return {level:0,status:"Future"};
+    const tasks = j.tasks.filter(t => scheduled(t.schedule,t.date,d));
+    const habits = j.habits.filter(h => habitDue(h,d));
+    const total = tasks.length + habits.length;
+    const done = tasks.filter(t => doneTasks.has(t.id + "/" + d)).length + habits.filter(h => doneHabits.has(h.id + "/" + d)).length;
+    return { level: done === 0 ? 0 : done === total ? 4 : Math.ceil(3 * done / total), status: total ? done + " of " + total + " completed" : "Nothing scheduled" };
   }
   const [inspected, setInspected] = useState(null);
   let activeDays = 0;
@@ -140,7 +115,7 @@ export function Heatmap({
         <div className="inlineTitle">
           <Grid2X2 size={18} />
           <h2>
-            {master ? "Activity calendar" : scopeName(j, mode) + " heatmap"}
+            Daily completion
           </h2>
         </div>
         <div className="year">
@@ -187,34 +162,7 @@ export function Heatmap({
           </b>
         </span>
       </div>
-      {master && <p className="muted">Each square counts the selected activity types recorded that day.</p>}
-      {master && changeFilters && (
-        <details className="calendarFilters">
-          <summary>Activities · {chosen.length} selected</summary>
-          <div className="filters">
-            {categories.map((c) => (
-              <label key={c}>
-                <input
-                  type="checkbox"
-                  checked={chosen.includes(c)}
-                  onChange={() =>
-                    changeFilters(
-                      chosen.includes(c)
-                        ? chosen.filter((x) => x !== c)
-                        : [...chosen, c],
-                    )
-                  }
-                />
-                {c}
-              </label>
-            ))}
-          </div>
-        </details>
-      )}
-      {!chosen.length ? (
-        <p>Select at least one activity category.</p>
-      ) : (
-        <>
+      <p className="muted">Each day shows the share of scheduled tasks and habits completed. Full green means all are done.</p>
           <div className="mapTools">
             <div className="segmented" aria-label="Calendar layout">
               {["year", "month"].map((v) => (
@@ -261,7 +209,7 @@ export function Heatmap({
                       }
                       aria-label={label(d) + ", " + s.status}
                       title={s.status}
-                      onClick={() => openDay(d, mode)}
+                      onClick={() => openDay(d, "Master")}
                     >
                       {Number(d.slice(-2))}
                       <small>
@@ -326,7 +274,7 @@ export function Heatmap({
                             }}
                             data-date={d}
                             onKeyDown={(e) => move(e, d)}
-                            onClick={() => openDay(d, mode)}
+                            onClick={() => openDay(d, "Master")}
                           />
                         );
                       })}
@@ -344,42 +292,9 @@ export function Heatmap({
               </span>
             )}
             <div className="legend">
-              {master ? (
-                <>
-                  <span>Active categories</span>
-                  {Array.from({ length: chosen.length + 1 }, (_, i) => (
-                    <span key={i}>
-                      <i className={"l" + i} />
-                      {i}
-                    </span>
-                  ))}
-                </>
-              ) : (
-                <>
-                  <span>
-                    <i className="l0" />
-                    Empty
-                  </span>
-                  <span>
-                    <i className="l4" />
-                    Recorded
-                  </span>
-                </>
-              )}
+              <span>Less</span>{[0,1,2,3,4].map(level => <i key={level} className={"l"+level}/>)}<span>Complete</span>
             </div>
           </div>
-          {habit && (
-            <small>
-              Outlined means future, a dot means missed, a dash means paused,
-              and an open cell means not scheduled. Select a date for its
-              status.
-            </small>
-          )}
-          {compact && (
-            <span className="sr">Categories: {chosen.join(", ")}</span>
-          )}
-        </>
-      )}
     </section>
   );
 }

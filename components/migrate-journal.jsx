@@ -1,4 +1,5 @@
 "use client";
+import { PasswordInput } from "./password-input";
 import { useState } from "react";
 import { isEnvelope, unlock, unlockWithRecovery } from "@/lib/vault";
 import { readBackup } from "@/lib/journal-format";
@@ -43,8 +44,7 @@ export function Migration({ value, onAccept, error, email }) {
             <span>
               {recovery ? "Recovery key" : "Current journal passphrase"}
             </span>
-            <input
-              type="password"
+            <PasswordInput
               required
               autoComplete="off"
               value={pass}

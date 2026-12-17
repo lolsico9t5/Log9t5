@@ -13,6 +13,8 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
     [searching, setSearching] = useState(false),
     [message, setMessage] = useState(""),
     [local, setLocal] = useState(true);
+  const [weights,setWeights] = useState({});
+  const [estimate,setEstimate] = useState(null);
   const input = useRef(null);
   useEffect(() => {
     fetch("/api/food")
@@ -21,13 +23,16 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
       .catch(() => {});
   }, []);
   function choosePhoto(selectedFile) {
+    setWeights({});
+    setEstimate(null);
     setFile(selectedFile);
     setPreview(selectedFile ? URL.createObjectURL(selectedFile) : "");
   }
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
-  function searchFor(text) {
+  function searchFor(text, grams = null) {
+    setEstimate(grams);
     setQ(text);
     setResults([]);
     setSearching(Boolean(text.trim()));
@@ -64,6 +69,8 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
   }, [q]);
   async function analyze() {
     if (!file || pending) return;
+    setWeights({});
+    setEstimate(null);
     setPending(true);
     setNames([]);
     setMessage("");
@@ -83,6 +90,7 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
         const data = await r.json();
         if (!r.ok) throw Error(data.error);
         setNames(data.names);
+        setWeights(Object.fromEntries((data.foods || []).map(f => [f.name,f.grams])));
       }
     } catch {
       setMessage(
@@ -180,7 +188,7 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
                     type="button"
                     key={n}
                     onClick={() => {
-                      searchFor(n);
+                      searchFor(n,weights[n]);
                       input.current?.focus();
                     }}
                   >
@@ -220,14 +228,14 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
               type="button"
               key={f.source}
               onClick={() => {
-                onAdd([{ ...f, quantity: "" }]);
+                onAdd([{ ...f, quantity: String((estimate || 100) / 100) }]);
                 searchFor("");
                 setMessage("");
               }}
             >
               <span>
                 {f.name}
-                <small>{f.kcal || "Unknown"} kcal per 100 g · {f.source.split(" #")[0]}</small>
+                <small>{f.kcal || "Unknown"} kcal per 100 g · {estimate ? "estimated " + estimate + " g" : "starting portion 100 g"}, adjustable · {f.source.split(" #")[0]}</small>
                 <small>{[["Protein", f.protein], ["Carbs", f.carbs], ["Fat", f.fat]].map(([label, value]) => label + " " + (value === "" ? "unknown" : value + " g")).join(" · ")}</small>
               </span>
               <Plus size={16} />

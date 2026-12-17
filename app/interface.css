@@ -131,3 +131,19 @@ h2, .sectionHead h2 { font-family: var(--display); letter-spacing: -.018em; }
   .phoneBrand .wordmark { gap:4px; }
   .phoneBrand .brandName { font-size:1.05rem; }
 }
+
+.field > .passwordInput { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:4px; }
+.passwordInput input { width:100%; min-width:0; }
+.passwordInput button { display:grid; place-items:center; min-height:44px; padding:0; color:inherit; }
+.passwordInput svg { pointer-events:none; }
+.entryBrand { position:absolute; inset-block-start:1rem; inset-inline-start:1rem; }
+.entryPage:has(.entryBrand) { padding-block-start:5rem; }
+.profilePanel header div { min-width:0; overflow-wrap:anywhere; }
+.profilePanel nav a:nth-child(2) svg { color:var(--level4); }
+@media (max-width:760px) {
+  .profileControl .profilePanel { position:fixed; inset:4rem 12px auto auto; width:min(340px,calc(100vw - 24px)); max-height:calc(100dvh - 5rem); overscroll-behavior:contain; }
+}
+@media (min-width:800px) {
+  nav.activityDirectory { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); width:100%; max-width:none; }
+  nav.activityDirectory a { min-height:100px; }
+}
