@@ -97,7 +97,13 @@ export async function POST(request, context) {
     if (!google || google.email.toLowerCase() !== email) return reply({error:"Sign in with the matching Google account before linking."},403);
     const result = await env.DB.prepare("UPDATE password_accounts SET journal_owner=?,full_name=?,picture=?,session_version=session_version+1 WHERE id=? AND session_version=? AND journal_owner IS NULL AND NOT EXISTS (SELECT 1 FROM account_journals WHERE owner=?) AND NOT EXISTS (SELECT 1 FROM journals WHERE owner=?)")
       .bind(google.userId,google.fullName,google.picture,account.id,account.session_version,account.id,account.id).run();
-    if (!result.meta.changes) return reply({error:"This account is already linked or has its own journal. Export its entries before contacting support about combining accounts."},409);
+    if (!result.meta.changes) {
+      const current = await env.DB.prepare("SELECT journal_owner FROM password_accounts WHERE id=?").bind(account.id).first();
+      if (current?.journal_owner === google.userId) {
+        return reply({ok:true,message:"This password account is linked to your Google journal."});
+      }
+      return reply({error:"This account has its own journal or is linked to another Google account. Export its entries before contacting support about combining accounts."},409);
+    }
     return reply({ok:true,message:"Your password now opens this Google journal. Previous password sessions have been signed out."});
   } catch {
     return reply({error:"The account service is temporarily unavailable. Please try again later."},503);
