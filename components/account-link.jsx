@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CircleUserRound, X } from "lucide-react";
+import { CircleUserRound, X, ListChecks, ChartNoAxesColumn, Droplets, Settings, Download, UserRound } from "lucide-react";
 import { LoginAction } from "./login-action";
-import { PasswordForm } from "./password-form";
-export function AccountLink({ email, picture, name, method }) {
+import { ThemeSwitch } from "./identity";
+export function AccountLink({ email, picture, name }) {
   const [open,setOpen]=useState(false);
   const root=useRef(null);
   const trigger=useRef(null);
@@ -25,9 +25,10 @@ export function AccountLink({ email, picture, name, method }) {
       <button className="profileClose" aria-label="Close profile" onClick={()=>{setOpen(false);trigger.current?.focus();}}><X size={18}/></button>
       <header>{avatar}<div><strong>{name || "My profile"}</strong><small>{email}</small></div></header>
       <nav aria-label="Account shortcuts" onClick={()=>setOpen(false)}>
-        <a href="#Profile">My profile</a><a href="#Checklist">My tasks</a><a href="#Progress">Progress</a><a href="#Settings">Settings and backups</a>
+        <a href="#Checklist"><ListChecks/>My tasks</a><a href="#Progress"><ChartNoAxesColumn/>Progress</a><a href="#Water"><Droplets/>Water</a>
       </nav>
-      {method === "google" && <details><summary>Link an email account</summary><p>Use the password for your verified Log95 account with this same email address.</p><PasswordForm mode="link" /></details>}
+      <div className="profileMenuLinks" onClick={()=>setOpen(false)}><a href="#Profile"><UserRound/>Edit profile</a><a href="#Settings"><Download/>Journal backups</a><a href="#Settings"><Settings/>Settings</a></div>
+      <ThemeSwitch settings />
       <LoginAction signedIn />
     </section>}
   </div>;

@@ -55,7 +55,7 @@ export async function POST(request, context) {
     // Bound storage growth without touching current limit windows.
     await env.DB.prepare("DELETE FROM account_request_limits WHERE key IN (SELECT key FROM account_request_limits WHERE expires_at<? LIMIT 100)").bind(Date.now()-86400000).run();
     if (action === "verify" || action === "set-password") {
-      if (!validPassword(body.password)) return reply({error:"Use a password between 15 and 128 characters."},400);
+      if (!validPassword(body.password)) return reply({error:"Use a password between 12 and 128 characters."},400);
       const ok = await consumeEmailToken(env.DB,body.token,action === "verify" ? "verify" : "reset",body.password);
       return ok ? reply({ok:true,message:"Password saved. You can now log in."}) : reply({error:"This link has expired or has already been used. Request a new email."},400);
     }

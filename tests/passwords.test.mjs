@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hashPassword, verifyPassword, newToken, tokenDigest } from "../lib/passwords.js";
+import { hashPassword, verifyPassword, newToken, tokenDigest, validPassword } from "../lib/passwords.js";
+test("new passwords accept twelve characters and retain support for longer passwords", () => {
+  assert.equal(validPassword("a".repeat(11)), false);
+  assert.equal(validPassword("a".repeat(12)), true);
+  assert.equal(validPassword("a".repeat(128)), true);
+  assert.equal(validPassword("a".repeat(129)), false);
+});
 test("password hashes have unique salts and reject incorrect passwords", async () => {
   const password = "a long sample password";
   const first = await hashPassword(password);

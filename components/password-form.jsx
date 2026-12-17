@@ -23,7 +23,7 @@ export function PasswordForm({ mode }) {
   const wantsPassword=["login","link","verify","set-password"].includes(mode);
   return <form onSubmit={submit} className="accountForm">
     {wantsEmail && <label className="field"><span>Email</span><input name="email" type="email" autoComplete="email" required maxLength={254}/></label>}
-    {wantsPassword && <label className="field"><span>{mode==="verify" || mode==="set-password" ? "Choose a password" : "Password"}</span><input name="password" type="password" autoComplete={mode==="login" || mode==="link" ? "current-password" : "new-password"} required minLength={15} maxLength={128}/></label>}
+    {wantsPassword && <label className="field"><span>{mode==="verify" || mode==="set-password" ? "Choose a password (12 characters minimum)" : "Password"}</span><input name="password" type="password" autoComplete={mode==="login" || mode==="link" ? "current-password" : "new-password"} required minLength={mode==="login" ? 1 : 12} maxLength={128}/></label>}
     <button className="primary" disabled={busy}>{busy ? "Please wait…" : ({register:"Send verification email",reset:"Send reset email",login:"Log in",verify:"Set password", "set-password":"Save new password",link:"Link account"})[mode]}</button>
     {message && <p role="status">{message}</p>}
   </form>;

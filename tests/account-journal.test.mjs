@@ -6,6 +6,16 @@ import { blank } from "../lib/journal.js";
 import { readBackup, backup } from "../lib/journal-format.js";
 import { createVault, unlock, unlockWithRecovery } from "../lib/vault.js";
 
+test("profile photos accept bounded JPEG data and reject active or external content", () => {
+  const journal = blank();
+  journal.prefs.profilePhoto = "data:image/jpeg;base64,/9j/AA==";
+  assert.equal(readBackup(journal).prefs.profilePhoto, journal.prefs.profilePhoto);
+  for (const value of ["javascript:alert(1)", "data:image/svg+xml;base64,PHN2Zz4=", "https://example.test/avatar", "data:image/jpeg;base64," + "A".repeat(120000)]) {
+    journal.prefs.profilePhoto = value;
+    assert.throws(() => readBackup(journal));
+  }
+});
+
 test("account journals authenticate the owner and ciphertext", () => {
   const key = randomBytes(32).toString("base64"),
     journal = blank();
