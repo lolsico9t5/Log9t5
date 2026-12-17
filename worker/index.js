@@ -26,8 +26,10 @@ const worker = {
         },
       };
     }
-    const response = await runWithConnectorBinding(binding, () =>
-      handler.fetch(request, env, ctx),
+    const response = await runWithConnectorBinding(
+      binding,
+      () => handler.fetch(request, env, ctx),
+      ctx,
     );
     return secure(request, response);
   },

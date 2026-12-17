@@ -7,6 +7,7 @@ import { verifyPassword, validPassword, tokenDigest } from "@/lib/passwords";
 import { issueEmailToken, consumeEmailToken } from "@/lib/account-tokens";
 import { allowAccountRequest } from "@/lib/account-limits";
 import { sendAccountEmail } from "@/lib/account-mail";
+import { finishAfterResponse } from "@/lib/connector-context";
 import { createPasswordSession, sessionCookie, readSessionToken, revokePasswordSession } from "@/lib/password-sessions";
 
 export const dynamic = "force-dynamic";
@@ -73,11 +74,10 @@ export async function POST(request, context) {
       if (account && ((action === "register" && account.verified_at === null) || (action === "reset" && account.verified_at !== null))) {
         const purpose = action === "register" ? "verify" : "reset";
         const token = await issueEmailToken(env.DB,account.id,purpose);
-        try { await sendAccountEmail(env,email,purpose,token); }
-        catch {
+        finishAfterResponse(sendAccountEmail(env,email,purpose,token).catch(async () => {
           await env.DB.prepare("UPDATE account_email_tokens SET used_at=? WHERE digest=?").bind(Date.now(),tokenDigest(token)).run();
-          throw Error("delivery");
-        }
+          console.error("Account email delivery failed.");
+        }));
       }
       return reply({ok:true,message});
     }
