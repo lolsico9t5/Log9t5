@@ -1,3 +1,4 @@
+import { readPhotoForm } from "@/lib/photo-form";
 import { env } from "cloudflare:workers";
 import { searchCatalogue } from "@/lib/food-catalogue";
 import { z } from "zod";
@@ -76,7 +77,12 @@ export async function POST(req) {
       { status: 413 },
     );
   if (!(await cfg.FOOD_PHOTOS.limit({key:user.userId})).success) return Response.json({error:"Photo limit reached. Try again in a minute."},{status:429});
-  const file = (await req.formData()).get("photo");
+  let file;
+  try {
+    file = (await readPhotoForm(req)).get("photo");
+  } catch (error) {
+    return Response.json({error: error.message}, {status: error.status || 400});
+  }
   if (
     !(file instanceof File) ||
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
