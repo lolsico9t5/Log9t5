@@ -121,6 +121,8 @@ Default photo suggestions run in the browser. The models are loaded when needed 
 
 Account journals are encrypted before storage in D1. The service holds the master key and can decrypt them to serve authenticated requests. Downloadable encrypted backups use a separate password. Profile photos are stored with the journal.
 
+There is no administrator dashboard or API for browsing users' journal entries. Journal reads and writes are scoped to the authenticated account; a client cannot choose another account's owner ID to access its data. This protects users from other app users and from access through the normal Log95 interface. It does not make the service zero-knowledge: an operator with sufficient access to the deployed Worker and its configured journal master key could technically change the server or decrypt stored journals. Do not promise that the app owner is technically unable to access journal contents.
+
 Older passphrase-protected journals have a migration path. See [UPGRADE.md](UPGRADE.md) before migrating an existing installation.
 
 ## Security protections and checks
