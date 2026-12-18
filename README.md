@@ -15,8 +15,6 @@
 
 Log95 is a personal journal for planning the day and keeping track of the things you actually do. Tasks, habits, workouts, meals, water, walks and mood entries share one timeline, so you can look back without moving between several apps.
 
-**[Open the live app](https://log95.1step4ward.workers.dev/)**
-
 Built for everyday use on a phone or desktop. The Today page shows the activities scheduled or recorded for the selected day, with quick actions for adding something new.
 
 ## What you can do
