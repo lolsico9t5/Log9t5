@@ -9,20 +9,19 @@ export function LoginAction({ signedIn, mode = "login" }) {
     setError("");
     try {
       if (signedIn) {
-        const response = await fetch("/api/auth/signout", { method: "GET", redirect: "manual" });
-        if (response.type === "opaqueredirect" || response.ok || response.status === 0) {
-          window.location.assign("/login");
-          return;
-        }
-        throw Error();
+        const clear = await fetch("/api/account/logout", {
+          method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+        });
+        if (!clear.ok) throw Error();
       }
       const csrf = await fetch("/api/auth/csrf", { cache: "no-store" });
       if (!csrf.ok) throw Error();
       const { csrfToken } = await csrf.json();
-      const response = await fetch("/api/auth/signin/google-" + mode, {
+      const action = signedIn ? "signout" : "signin/google-" + mode;
+      const response = await fetch("/api/auth/" + action, {
         method: "POST",
         headers: { "X-Auth-Return-Redirect": "1" },
-        body: new URLSearchParams({ csrfToken, callbackUrl: mode === "register" ? "/#Today" : "/#Today" }),
+        body: new URLSearchParams({ csrfToken, callbackUrl: signedIn ? "/login" : "/#Today" }),
       });
       if (!response.ok) throw Error();
       const { url } = await response.json();
