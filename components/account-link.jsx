@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleUserRound, X, ListChecks, ChartNoAxesColumn, Droplets, Settings, Download, UserRound } from "lucide-react";
 import { LoginAction } from "./login-action";
+import { PasswordForm } from "./password-form";
 import { ThemeSwitch } from "./identity";
-export function AccountLink({ email, picture, name }) {
+export function AccountLink({ email, picture, name, method }) {
   const [open,setOpen]=useState(false);
   const root=useRef(null);
   const trigger=useRef(null);
@@ -29,6 +30,11 @@ export function AccountLink({ email, picture, name }) {
       </nav>
       <div className="profileMenuLinks" onClick={()=>setOpen(false)}><a href="#Profile"><UserRound/>Edit profile</a><a href="#Settings"><Download/>Journal backups</a><a href="#Settings"><Settings/>Settings</a></div>
       <ThemeSwitch settings />
+      {method === "google" && <div className="accountLinkForm">
+        <h2>Link password sign-in</h2>
+        <p>Use your verified Log95 email and password to combine both journals. Google profile and settings are kept.</p>
+        <PasswordForm mode="link" email={email} />
+      </div>}
       <LoginAction signedIn />
     </section>}
   </div>;

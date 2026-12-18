@@ -734,7 +734,7 @@ export default function JournalApp({user}) {
           </div>
           <div className="topActions">
             <span role="status" className="syncStatus">{busy ? "Saving…" : error ? "Check save status" : ""}</span>
-            <AccountLink email={email} picture={j.prefs.profilePhoto} name={j.prefs.displayName || user.fullName} />
+            <AccountLink email={email} picture={j.prefs.profilePhoto} name={j.prefs.displayName || user.fullName} method={user.method} />
             <ThemeSwitch />
             {page !== "Today" && <button
               className="primary"

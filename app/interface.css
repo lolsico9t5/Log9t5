@@ -159,6 +159,12 @@ h2, .sectionHead h2 { font-family: var(--display); letter-spacing: -.018em; }
 
 .profilePanel header > svg, .profilePanel header > img { flex-shrink:0; }
 .profilePanel nav a { overflow-wrap:anywhere; text-align:center; }
+.accountLinkForm { border-top:1px solid var(--line); margin-top:16px; padding-top:14px; }
+.accountLinkForm h2 { margin:0; font-size:1rem; }
+.accountLinkForm p { color:var(--sub); font-size:.82rem; line-height:1.45; }
+.accountLinkForm .accountForm { display:grid; gap:10px; }
+.accountLinkForm .accountForm .field { margin:0; }
+.accountLinkForm .accountForm .primary { width:100%; }
 .accountLink, .profileClose { min-width:44px; min-height:44px; }
 @media (max-height:500px) {
   .profileControl .profilePanel { position:fixed; top:12px; right:12px; max-height:calc(100dvh - 24px); }

@@ -52,3 +52,18 @@ test("a queued removal is not undone by an earlier save's later fields", () => {
 
   assert.deepEqual(merged.habits, []);
 });
+
+test("cross-device conflicts preserve concurrent additions and local edits", () => {
+  const base = blank();
+  const remote = structuredClone(base);
+  const local = structuredClone(base);
+  remote.tasks.push({ id: "remote-task", name: "Remote", date: "2026-12-18" });
+  local.habits.push({ id: "local-habit", name: "Local", start: "2026-12-18" });
+  local.prefs.unit = "lb";
+
+  const merged = mergeJournal(base, remote, local);
+
+  assert.deepEqual(merged.tasks, remote.tasks);
+  assert.deepEqual(merged.habits, local.habits);
+  assert.equal(merged.prefs.unit, "lb");
+});

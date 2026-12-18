@@ -9,6 +9,7 @@ import { allowAccountRequest } from "@/lib/account-limits";
 import { sendAccountEmail } from "@/lib/account-mail";
 import { finishAfterResponse } from "@/lib/connector-context";
 import { createPasswordSession, sessionCookie, readSessionToken, revokePasswordSession } from "@/lib/password-sessions";
+import { linkPasswordAccount } from "@/lib/account-link";
 
 export const dynamic = "force-dynamic";
 const reply = (data, status = 200, headers = {}) => Response.json(data, {
@@ -45,9 +46,6 @@ export async function POST(request, context) {
       await revokePasswordSession(env.DB, readSessionToken(request.headers.get("cookie") || "", origin));
       return reply({ok:true},200,{"Set-Cookie":sessionCookie(origin,"",0)});
     }
-    if (!env.ACCOUNT_MAIL_GLOBAL || !env.ACCOUNT_MAIL_ADDRESS) {
-      return reply({error:"The account service is temporarily unavailable."},503);
-    }
     const ip = request.headers.get("cf-connecting-ip") || "local";
     if (!await allowAccountRequest(env.DB, "ip:" + ip, 15, 60)) {
       return reply({error:"Too many attempts. Wait a minute and try again."},429,{"Retry-After":"60"});
@@ -62,6 +60,7 @@ export async function POST(request, context) {
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     if (!emailSchema.safeParse(email).success) return reply({error:"Enter a valid email address."},400);
     if (action === "register" || action === "reset") {
+      if (!env.ACCOUNT_MAIL_GLOBAL || !env.ACCOUNT_MAIL_ADDRESS) return reply({error:"The account service is temporarily unavailable."},503);
       if (!env.LOG95_SMTP_APP_PASSWORD) return reply({error:"Email delivery is temporarily unavailable."},503);
       const message = "If this address is eligible, an email will arrive shortly. Check your inbox and spam folder.";
       if (!(await env.ACCOUNT_MAIL_ADDRESS.limit({key:tokenDigest(email)})).success || !await allowAccountRequest(env.DB,"mail:"+email,1,60)) return reply({ok:true,message});
@@ -95,16 +94,15 @@ export async function POST(request, context) {
     const activePassword = readSessionToken(request.headers.get("cookie") || "", origin);
     if (activePassword) return reply({error:"Sign out and sign in with Google before linking."},403);
     if (!google || google.email.toLowerCase() !== email) return reply({error:"Sign in with the matching Google account before linking."},403);
-    const result = await env.DB.prepare("UPDATE password_accounts SET journal_owner=?,full_name=?,picture=?,session_version=session_version+1 WHERE id=? AND session_version=? AND journal_owner IS NULL AND NOT EXISTS (SELECT 1 FROM account_journals WHERE owner=?) AND NOT EXISTS (SELECT 1 FROM journals WHERE owner=?)")
-      .bind(google.userId,google.fullName,google.picture,account.id,account.session_version,account.id,account.id).run();
-    if (!result.meta.changes) {
-      const current = await env.DB.prepare("SELECT journal_owner FROM password_accounts WHERE id=?").bind(account.id).first();
-      if (current?.journal_owner === google.userId) {
-        return reply({ok:true,message:"This password account is linked to your Google journal."});
-      }
-      return reply({error:"This account has its own journal or is linked to another Google account. Export its entries before contacting support about combining accounts."},409);
-    }
-    return reply({ok:true,message:"Your password now opens this Google journal. Previous password sessions have been signed out."});
+    const result = await linkPasswordAccount({
+      db: env.DB,
+      account,
+      google,
+      masterKey: env.JOURNAL_MASTER_KEY,
+    });
+    return result.ok
+      ? reply({ ok: true, message: result.message })
+      : reply({ error: result.message }, result.status);
   } catch {
     return reply({error:"The account service is temporarily unavailable. Please try again later."},503);
   }
