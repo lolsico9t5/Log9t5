@@ -8,12 +8,6 @@ export function LoginAction({ signedIn, mode = "login" }) {
     setBusy(true);
     setError("");
     try {
-      if (signedIn) {
-        const clear = await fetch("/api/account/logout", {
-          method: "POST", headers: { "content-type": "application/json" }, body: "{}",
-        });
-        if (!clear.ok) throw Error();
-      }
       const csrf = await fetch("/api/auth/csrf", { cache: "no-store" });
       if (!csrf.ok) throw Error();
       const { csrfToken } = await csrf.json();
@@ -25,10 +19,11 @@ export function LoginAction({ signedIn, mode = "login" }) {
       });
       if (!response.ok) throw Error();
       const { url } = await response.json();
+      if (!url) throw Error();
       window.location.assign(url);
     } catch {
       setBusy(false);
-      setError("Could not start Google verification. Please try again.");
+      setError(signedIn ? "Could not sign out. Please try again." : "Could not start Google verification. Please try again.");
     }
   }
   return <div className="accountActions">
