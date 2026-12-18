@@ -82,6 +82,7 @@ textarea {
   resize: vertical;
 }
 select {
+  max-width: 100%;
   appearance: none;
   padding-right: 29px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23555550' stroke-width='1.5'/%3E%3C/svg%3E");

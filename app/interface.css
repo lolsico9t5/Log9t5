@@ -144,6 +144,12 @@ h2, .sectionHead h2 { font-family: var(--display); letter-spacing: -.018em; }
 .entryPage:has(.entryBrand) { padding-block-start:5rem; }
 .profilePanel header div { min-width:0; overflow-wrap:anywhere; }
 .profilePanel nav a:nth-child(2) svg { color:var(--level4); }
+.appearanceField { min-width:0; margin:12px 0; padding:0; border:0; }
+.appearanceField legend { margin-bottom:6px; padding:0; font-size:.875rem; font-weight:550; }
+.appearanceChoices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.appearanceChoices label { display:flex; align-items:center; justify-content:center; gap:5px; min-width:0; min-height:48px; padding:6px 4px; border:1px solid var(--line); border-radius:6px; background:var(--white); font-size:.8rem; line-height:1.2; text-align:center; overflow-wrap:anywhere; cursor:pointer; }
+.appearanceChoices label.selected { background:var(--soft); border-color:var(--focus); }
+.appearanceChoices input { width:16px; height:16px; min-height:0; margin:0; flex:0 0 auto; accent-color:var(--accent); }
 @media (max-width:760px) {
   .profileControl .profilePanel { position:fixed; inset:4rem 12px auto auto; width:min(340px,calc(100vw - 24px)); max-height:calc(100dvh - 5rem); overscroll-behavior:contain; }
 }

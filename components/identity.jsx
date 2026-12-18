@@ -20,20 +20,35 @@ export function ThemeSwitch({ settings = false }) {
   // Wait for the browser theme before showing the selected icon.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setReady(true), []);
-  if (settings)
+  if (settings) {
+    const selected = ready ? theme : "system";
     return (
-      <label className="field">
-        <span>Appearance on this device</span>
-        <select
-          value={ready ? theme : "system"}
-          onChange={(e) => setTheme(e.target.value)}
-        >
-          <option value="system">Follow device</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <fieldset className="appearanceField">
+        <legend>Appearance on this device</legend>
+        <div className="appearanceChoices">
+          {[
+            ["system", "Follow device"],
+            ["light", "Light"],
+            ["dark", "Dark"],
+          ].map(([value, label]) => (
+            <label
+              className={selected === value ? "selected" : ""}
+              key={value}
+            >
+              <input
+                type="radio"
+                name="appearance-theme"
+                value={value}
+                checked={selected === value}
+                onChange={() => setTheme(value)}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
     );
+  }
   const dark = ready && resolvedTheme === "dark";
   return (
     <button
