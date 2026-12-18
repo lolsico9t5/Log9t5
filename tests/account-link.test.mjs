@@ -13,6 +13,7 @@ function testDatabase() {
     "0000_brave_micromax.sql",
     "0001_account_journals.sql",
     "0002_password_accounts.sql",
+    "0003_google_identities.sql",
   ]) {
     sqlite.exec(
       readFileSync(new URL("../drizzle/" + file, import.meta.url), "utf8"),
