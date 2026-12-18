@@ -16,16 +16,10 @@ export function LoginAction({ signedIn, mode = "login" }) {
         }
         throw Error();
       }
-      const intent = await fetch("/api/account/google-intent", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ mode }),
-      });
-      if (!intent.ok) throw Error();
       const csrf = await fetch("/api/auth/csrf", { cache: "no-store" });
       if (!csrf.ok) throw Error();
       const { csrfToken } = await csrf.json();
-      const response = await fetch("/api/auth/signin/google", {
+      const response = await fetch("/api/auth/signin/google-" + mode, {
         method: "POST",
         headers: { "X-Auth-Return-Redirect": "1" },
         body: new URLSearchParams({ csrfToken, callbackUrl: mode === "register" ? "/#Today" : "/#Today" }),
