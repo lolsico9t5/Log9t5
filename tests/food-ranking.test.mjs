@@ -11,3 +11,14 @@ test("common ingredients and aliases lead with plain food", () => {
     assert.equal(searchCatalogue(term)[0]?.name, expected);
   }
 });
+
+test("food search corrects a common typo and ranks complete dish matches first", () => {
+  assert.equal(searchCatalogue("strawbery")[0]?.name, "Strawberries, raw");
+  assert.equal(searchCatalogue("chicken biryani")[0]?.name, "Biryani with chicken");
+});
+
+test("food search offers useful partial matches when a full dish is not catalogued", () => {
+  const results = searchCatalogue("avocado toast");
+  assert.ok(results.some((food) => food.name === "Avocado, raw"));
+  assert.ok(results.length > 0);
+});

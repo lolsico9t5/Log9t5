@@ -2,13 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Footprints, Play, Pause, Plus, Trash2 } from "lucide-react";
 import { dateKey, id, label, replace } from "@/lib/journal";
+import { supportsPhoneMotion } from "@/lib/phone-motion";
 import { Field } from "./journal-fields";
 export function useWalking(owner) {
   const draftKey = "log95-walk-" + owner;
   const [draft, setDraft] = useState(null),
     [running, setRunning] = useState(false),
     [pending, setPending] = useState(false),
-    [notice, setNotice] = useState("");
+    [notice, setNotice] = useState(""),
+    [phoneMotion, setPhoneMotion] = useState(false);
   const value = useRef(null),
     stopRef = useRef(() => {}),
     generation = useRef(0);
@@ -23,6 +25,16 @@ export function useWalking(owner) {
     }
   }
   useEffect(() => {
+    // Motion sensors are only useful for a phone carried during a walk.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPhoneMotion(
+      supportsPhoneMotion({
+        secureContext: window.isSecureContext,
+        deviceMotionEvent: window.DeviceMotionEvent,
+        userAgent: navigator.userAgent,
+        mobile: navigator.userAgentData?.mobile,
+      }),
+    );
     try {
       const saved = JSON.parse(sessionStorage.getItem(draftKey) ?? "null");
       if (
@@ -32,7 +44,6 @@ export function useWalking(owner) {
         saved.count >= 0
       )
         // Restore the saved browser session after hydration.
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         {value.current=saved; setDraft(saved); }
     } catch {}
     return () => {
@@ -52,9 +63,16 @@ export function useWalking(owner) {
   }
   async function start() {
     const api = window.DeviceMotionEvent;
-    if (!window.isSecureContext || !api) {
+    if (
+      !supportsPhoneMotion({
+        secureContext: window.isSecureContext,
+        deviceMotionEvent: api,
+        userAgent: navigator.userAgent,
+        mobile: navigator.userAgentData?.mobile,
+      })
+    ) {
       setNotice(
-        "Motion tracking is unavailable in this browser. Enter a walk below.",
+        "Live counting is available on supported phones only. Enter steps below.",
       );
       return;
     }
@@ -151,7 +169,16 @@ export function useWalking(owner) {
     pause("");
     remember(null);
   }
-  return { draft, running, pending, notice, start, pause, clear };
+  return {
+    draft,
+    running,
+    pending,
+    notice,
+    phoneMotion,
+    start,
+    pause,
+    clear,
+  };
 }
 export function Walking({ j, day, tracker, commit }) {
   const [count, setCount] = useState(""),
@@ -178,66 +205,78 @@ export function Walking({ j, day, tracker, commit }) {
         {total.toLocaleString()} <span>logged steps</span>
       </div>
       <div className="walkSession">
-        <div>
-          <strong>Phone step counter</strong>
-          <p>
-            Keep this page open and carry your phone as you walk. Motion
-            readings give an approximate count.
-          </p>
-        </div>
-        {tracker.draft && (
-          <p className="liveSteps">
-            <b>{tracker.draft.count.toLocaleString()}</b> steps in this walk ·{" "}
-            {label(tracker.draft.date)}
-          </p>
+        {tracker.phoneMotion ? (
+          <>
+            <div>
+              <strong>Live phone step estimate</strong>
+              <p>
+                Keep this page open and carry your phone as you walk. Motion
+                readings provide an estimate, not a medical-grade count.
+              </p>
+            </div>
+            {tracker.draft && (
+              <p className="liveSteps">
+                <b>{tracker.draft.count.toLocaleString()}</b> steps in this walk ·{" "}
+                {label(tracker.draft.date)}
+              </p>
+            )}
+            <div className="toolbar">
+              {tracker.running ? (
+                <button onClick={() => tracker.pause()}>
+                  <Pause size={16} />
+                  Pause walk
+                </button>
+              ) : (
+                <button
+                  className="primary"
+                  disabled={tracker.pending}
+                  onClick={tracker.start}
+                >
+                  <Play size={16} />
+                  {tracker.pending
+                    ? "Requesting motion…"
+                    : tracker.draft
+                      ? "Resume walk"
+                      : "Start walk"}
+                </button>
+              )}
+              {tracker.draft && !tracker.running && (
+                <>
+                  <button
+                    disabled={!tracker.draft.count}
+                    onClick={async () => {
+                      const d = tracker.draft;
+                      if (d && (await record({ ...d, source: "phone" })))
+                        tracker.clear();
+                    }}
+                  >
+                    Save walk
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (
+                        !tracker.draft?.count ||
+                        confirm("Discard this unsaved walk?")
+                      )
+                        tracker.clear();
+                    }}
+                  >
+                    Discard
+                  </button>
+                </>
+              )}
+            </div>
+            <small role="status">{tracker.notice}</small>
+          </>
+        ) : (
+          <>
+            <strong>Log a phone or watch step count</strong>
+            <p>
+              Laptops cannot reliably detect steps. Enter the count from your
+              phone or watch below.
+            </p>
+          </>
         )}
-        <div className="toolbar">
-          {tracker.running ? (
-            <button onClick={() => tracker.pause()}>
-              <Pause size={16} />
-              Pause walk
-            </button>
-          ) : (
-            <button
-              className="primary"
-              disabled={tracker.pending}
-              onClick={tracker.start}
-            >
-              <Play size={16} />
-              {tracker.pending
-                ? "Requesting motion…"
-                : tracker.draft
-                  ? "Resume walk"
-                  : "Start walk"}
-            </button>
-          )}
-          {tracker.draft && !tracker.running && (
-            <>
-              <button
-                disabled={!tracker.draft.count}
-                onClick={async () => {
-                  const d = tracker.draft;
-                  if (d && (await record({ ...d, source: "phone" })))
-                    tracker.clear();
-                }}
-              >
-                Save walk
-              </button>
-              <button
-                onClick={() => {
-                  if (
-                    !tracker.draft?.count ||
-                    confirm("Discard this unsaved walk?")
-                  )
-                    tracker.clear();
-                }}
-              >
-                Discard
-              </button>
-            </>
-          )}
-        </div>
-        <small role="status">{tracker.notice}</small>
       </div>
       <form
         className="manualWalk"
@@ -261,7 +300,13 @@ export function Walking({ j, day, tracker, commit }) {
             setCount("");
         }}
       >
-        <Field title="Steps in an additional walk">
+        <Field
+          title={
+            tracker.phoneMotion
+              ? "Steps in an additional walk"
+              : "Steps recorded on your phone or watch"
+          }
+        >
           <input
             required
             type="number"

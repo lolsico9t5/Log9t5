@@ -27,7 +27,7 @@ Built for everyday use on a phone or desktop. The Today page shows the activitie
 | Workouts | Record weighted, bodyweight or timed sets. Save routines, copy sessions, and keep planned or completed workouts. |
 | Meals | Search foods, enter portions, review available nutrient totals, and save meals for reuse. Photo suggestions help identify possible foods. |
 | Water | Log drinks in millilitres and optionally enable reminders while the app is open. |
-| Steps | Record walks manually or use supported phone motion sensors to estimate steps during an active session. |
+| Steps | Log a phone or watch count manually on any device, or estimate steps with motion sensors on supported phones. |
 | Mood and review | Record how you feel and review the day alongside your other entries. |
 | Supplements | Maintain a personal checklist and mark items taken on each date. |
 | Progress | Browse monthly and yearly heatmaps, filter activity categories, and open a date to inspect its entries. |
@@ -87,7 +87,7 @@ Restoring replaces the current journal and preferences. Export the current copy 
 
 Open the live app in your phone's browser. You can also add it to the home screen through your browser's share or menu options. Account access and syncing require an internet connection.
 
-Water reminders operate while the journal is open. Motion-based step counting depends on the phone, browser and permissions, and stops when the session is paused or the page loses usable sensor samples.
+Water reminders operate while the journal is open. Live motion-based step estimates are available only on supported phones, depend on browser permissions, and stop when the session is paused or the page loses usable sensor samples. On a laptop, enter the count shown by your phone or watch.
 
 ## Technology stack
 
