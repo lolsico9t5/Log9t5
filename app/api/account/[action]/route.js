@@ -50,7 +50,6 @@ export async function POST(request, context) {
     if (!await allowAccountRequest(env.DB, "ip:" + ip, 15, 60)) {
       return reply({error:"Too many attempts. Wait a minute and try again."},429,{"Retry-After":"60"});
     }
-    // Bound storage growth without touching current limit windows.
     await env.DB.prepare("DELETE FROM account_request_limits WHERE key IN (SELECT key FROM account_request_limits WHERE expires_at<? LIMIT 100)").bind(Date.now()-86400000).run();
     if (action === "verify" || action === "set-password") {
       if (!validPassword(body.password)) return reply({error:"Use a password between 12 and 128 characters."},400);
@@ -82,14 +81,31 @@ export async function POST(request, context) {
     }
     if (typeof body.password !== "string" || body.password.length > 128) return reply({error:"Email or password is incorrect."},401);
     if (!await allowAccountRequest(env.DB,"login:"+email,10,600)) return reply({error:"Too many attempts. Try again in ten minutes."},429,{"Retry-After":"600"});
-    const account = await env.DB.prepare("SELECT * FROM password_accounts WHERE email=?").bind(email).first();
+    let account = await env.DB.prepare("SELECT * FROM password_accounts WHERE email=?").bind(email).first();
     const valid = await verifyPassword(body.password,account?.verified_at ? account.password_hash : dummyHash);
     if (!valid || !account?.verified_at) return reply({error:"Email or password is incorrect."},401);
     if (action === "login") {
+      const googleIdentity = await env.DB.prepare(
+        "SELECT user_id,email,full_name,picture FROM google_identities WHERE email=?",
+      ).bind(email).first();
+      if (googleIdentity) {
+        const linked = await linkPasswordAccount({
+          db: env.DB,
+          account,
+          google: {
+            userId: googleIdentity.user_id,
+            email: googleIdentity.email,
+            fullName: googleIdentity.full_name,
+            picture: googleIdentity.picture,
+          },
+          masterKey: env.JOURNAL_MASTER_KEY,
+        });
+        if (!linked.ok) return reply({error:"This account needs support before both sign-in methods can be combined. Your journal data has not been changed."},409);
+        account = await env.DB.prepare("SELECT * FROM password_accounts WHERE id=?").bind(account.id).first();
+      }
       const token = await createPasswordSession(env.DB,account);
       return reply({ok:true},200,{"Set-Cookie":sessionCookie(origin,token)});
     }
-    // Linking requires both a live Google session and the verified account's password.
     const google = await getGoogleAccount();
     const activePassword = readSessionToken(request.headers.get("cookie") || "", origin);
     if (activePassword) return reply({error:"Sign out and sign in with Google before linking."},403);
