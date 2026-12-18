@@ -8,7 +8,7 @@
 <h1 align="center">Log95 · Daily journal</h1>
 
 <p align="center">
-  <a href="YOUR_LIVE_APP_URL"><strong>Open the live app</strong></a>
+  <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
 
 
