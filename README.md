@@ -4,6 +4,10 @@
 <!-- Example: ![Log95 app preview](assets/log95-preview.png) -->
 
 Log95 is a personal journal for planning the day and keeping track of the things you actually do. Tasks, habits, workouts, meals, water, walks and mood entries share one timeline, so you can look back without moving between several apps.
+<p align="center">
+  <img src="./public/log95-readme.svg" alt="Log95" width="140" />
+</p>
+
 
 **[Open the live app](https://log95.1step4ward.workers.dev/)**
 
