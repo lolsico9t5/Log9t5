@@ -1,9 +1,11 @@
 "use client";
 import { PasswordInput } from "./password-input";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 export function PasswordForm({ mode }) {
   const [message,setMessage]=useState("");
   const [busy,setBusy]=useState(false);
+  const router = useRouter();
   async function submit(event) {
     event.preventDefault();
     setBusy(true);setMessage("");
@@ -14,7 +16,7 @@ export function PasswordForm({ mode }) {
       const response=await fetch("/api/account/"+mode,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
       const data=await response.json();
       if(!response.ok) throw Error(data.error || "Please try again.");
-      if(mode==="login") {location.assign("/");return;}
+      if(mode==="login") {router.replace("/");return;}
       if(mode==="verify" || mode==="set-password") history.replaceState(null,"",location.pathname);
       setMessage(data.message || "Done.");
     } catch(error) {setMessage(error.message || "Please try again.");}
