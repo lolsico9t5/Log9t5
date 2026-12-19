@@ -230,4 +230,13 @@ npm audit
 | scripts | Build and local development helpers |
 | vite.config.js | Vite and Cloudflare configuration |
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/1step4ward-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/1step4ward-light.svg" />
+    <img src="./public/1step4ward-light.svg" alt="1step4ward EVERYDAY — Log9t5" width="840" />
+  </picture>
+</p>
+
+
 For an illustrated example of the journal and heatmap, open the [standalone guide](public/readme.html).
