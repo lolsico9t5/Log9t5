@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-label="1step4ward EVERYDAY — Log9t5 Daily Journal">
+  <title>1step4ward EVERYDAY — Log9t5</title>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .brand-l { font-size: 14px; font-weight: 800; fill: #1F242A; }
+    .brand-95 { font-size: 14px; font-weight: 800; fill: #F49300; }
+    .micro-label { font-size: 10px; font-weight: 600; letter-spacing: 1.6px; fill: #57606A; }
+    .day-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; }
+
+    .quote-main { font-size: 50px; font-weight: 800; letter-spacing: -1.4px; }
+    .q-1 { fill: #F49300; animation: glide1 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .q-step { fill: #1F242A; animation: glideStep 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .q-4 { fill: #F49300; animation: glide4 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .q-ward { fill: #1F242A; animation: glideWard 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+    .everyday {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 6.5px;
+      fill: #57606A;
+      animation: everydayAnim 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .pulse-dot {
+      fill: #1EA849;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotPulse 6s ease-in-out infinite;
+    }
+
+    .cursor-bar {
+      fill: #F49300;
+      animation: cursorMove 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .done-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: doneBeat 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes glide1 {
+      0% { opacity: 0; transform: translateX(-10px); }
+      10%, 88% { opacity: 1; transform: translateX(0); }
+      96%, 100% { opacity: 0; transform: translateX(6px); }
+    }
+    @keyframes glideStep {
+      0%, 4% { opacity: 0; transform: translateX(-12px); }
+      16%, 88% { opacity: 1; transform: translateX(0); }
+      96%, 100% { opacity: 0; transform: translateX(6px); }
+    }
+    @keyframes glide4 {
+      0%, 8% { opacity: 0; transform: translateX(-10px); }
+      20%, 88% { opacity: 1; transform: translateX(0); }
+      96%, 100% { opacity: 0; transform: translateX(8px); }
+    }
+    @keyframes glideWard {
+      0%, 11% { opacity: 0; transform: translateX(-10px); }
+      24%, 88% { opacity: 1; transform: translateX(0); }
+      96%, 100% { opacity: 0; transform: translateX(8px); }
+    }
+    @keyframes everydayAnim {
+      0%, 18% { opacity: 0; transform: translateY(5px); }
+      30%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(-3px); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes cursorMove {
+      0%, 12% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      68% { transform: translateX(324px); opacity: 1; }
+      74%, 100% { transform: translateX(324px); opacity: 0; }
+    }
+    @keyframes doneBeat {
+      0%, 66% { opacity: 0; transform: scale(0.5); }
+      73% { opacity: 1; transform: scale(1.16); }
+      78%, 87% { opacity: 1; transform: scale(1); }
+      95%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+    
+      .cell-fill-0 { animation: cellFill0 6s ease-out infinite; }
+      .cell-txt-0 { animation: cellTxt0 6s ease-out infinite; }
+      @keyframes cellFill0 {
+        0%, 14.0% { opacity: 0; }
+        19.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt0 {
+        0%, 14.0% { fill: #57606A; }
+        19.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-1 { animation: cellFill1 6s ease-out infinite; }
+      .cell-txt-1 { animation: cellTxt1 6s ease-out infinite; }
+      @keyframes cellFill1 {
+        0%, 22.0% { opacity: 0; }
+        27.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt1 {
+        0%, 22.0% { fill: #57606A; }
+        27.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-2 { animation: cellFill2 6s ease-out infinite; }
+      .cell-txt-2 { animation: cellTxt2 6s ease-out infinite; }
+      @keyframes cellFill2 {
+        0%, 30.0% { opacity: 0; }
+        35.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt2 {
+        0%, 30.0% { fill: #57606A; }
+        35.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-3 { animation: cellFill3 6s ease-out infinite; }
+      .cell-txt-3 { animation: cellTxt3 6s ease-out infinite; }
+      @keyframes cellFill3 {
+        0%, 38.0% { opacity: 0; }
+        43.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt3 {
+        0%, 38.0% { fill: #57606A; }
+        43.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-4 { animation: cellFill4 6s ease-out infinite; }
+      .cell-txt-4 { animation: cellTxt4 6s ease-out infinite; }
+      @keyframes cellFill4 {
+        0%, 46.0% { opacity: 0; }
+        51.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt4 {
+        0%, 46.0% { fill: #57606A; }
+        51.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-5 { animation: cellFill5 6s ease-out infinite; }
+      .cell-txt-5 { animation: cellTxt5 6s ease-out infinite; }
+      @keyframes cellFill5 {
+        0%, 54.0% { opacity: 0; }
+        59.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt5 {
+        0%, 54.0% { fill: #57606A; }
+        59.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+      .cell-fill-6 { animation: cellFill6 6s ease-out infinite; }
+      .cell-txt-6 { animation: cellTxt6 6s ease-out infinite; }
+      @keyframes cellFill6 {
+        0%, 62.0% { opacity: 0; }
+        67.0%, 86% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes cellTxt6 {
+        0%, 62.0% { fill: #57606A; }
+        67.0%, 86% { fill: #FFFFFF; }
+        95%, 100% { fill: #57606A; }
+      }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .done-badge { opacity: 1; }
+    }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="0.5" y="0.5" width="839" height="219" rx="14" fill="#FFFFFF" stroke="#E2E6EC" stroke-width="1" />
+
+  <!-- Top Header Strip -->
+  <path d="M1 14.5 A13.5 13.5 0 0 1 14.5 1 H825.5 A13.5 13.5 0 0 1 839 14.5 V42 H1 Z" fill="#F6F8FA" />
+  <line x1="0.5" y1="42" x2="839.5" y2="42" stroke="#E2E6EC" stroke-width="1" />
+
+  <!-- Top-Left: Minimal Log9t5 Badge -->
+  <g transform="translate(22, 26)">
+    <text class="sans brand-l" x="0" y="0" transform="skewX(-12)">L</text>
+    <text class="sans brand-95" x="10" y="0">95</text>
+    <path d="M31 -4.5 L34.2 -1.2 L40.5 -8.2" fill="none" stroke="#1EA849" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Top-Right: Micro-Label + Emerald Pulse Dot -->
+  <g transform="translate(818, 25)">
+    <text class="mono micro-label" x="-14" y="0" text-anchor="end">DAILY JOURNAL · CONSISTENCY</text>
+    <circle class="pulse-dot" cx="-3" cy="-3.5" r="3.2" />
+  </g>
+
+  <!-- Centerpiece Quote: 1step4ward -->
+  <text class="sans quote-main" x="420" y="106" text-anchor="middle">
+    <tspan class="q-1">1</tspan><tspan class="q-step">step</tspan><tspan class="q-4">4</tspan><tspan class="q-ward">ward</tspan>
+  </text>
+
+  <!-- Sub-Quote: EVERYDAY -->
+  <text class="sans everyday" x="423" y="136" text-anchor="middle">EVERYDAY</text>
+
+  <!-- Bottom 7-Day Daily Log Stepping Track -->
+  <g>
+    <!-- Forward-Stepping Progress Cursor -->
+    <rect class="cursor-bar" x="235" y="162" width="46" height="2.5" rx="1.25" />
+
+    <!-- 7 Rounded Mini Day Cells (M T W T F S S) -->
+    
+    <g>
+      <rect x="235" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-0" x="235" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-0" x="258" y="182.5" text-anchor="middle">M</text>
+    </g>
+    <g>
+      <rect x="289" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-1" x="289" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-1" x="312" y="182.5" text-anchor="middle">T</text>
+    </g>
+    <g>
+      <rect x="343" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-2" x="343" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-2" x="366" y="182.5" text-anchor="middle">W</text>
+    </g>
+    <g>
+      <rect x="397" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-3" x="397" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-3" x="420" y="182.5" text-anchor="middle">T</text>
+    </g>
+    <g>
+      <rect x="451" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-4" x="451" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-4" x="474" y="182.5" text-anchor="middle">F</text>
+    </g>
+    <g>
+      <rect x="505" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-5" x="505" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-5" x="528" y="182.5" text-anchor="middle">S</text>
+    </g>
+    <g>
+      <rect x="559" y="168" width="46" height="22" rx="6" fill="#F6F8FA" stroke="#E2E6EC" stroke-width="1" />
+      <rect class="cell-fill-6" x="559" y="168" width="46" height="22" rx="6" fill="#1EA849" />
+      <text class="day-label cell-txt-6" x="582" y="182.5" text-anchor="middle">S</text>
+    </g>
+
+    <!-- Checkmark Completion Beat -->
+    <g class="done-badge" transform="translate(623, 179)">
+      <circle cx="0" cy="0" r="9.5" fill="#1EA849" />
+      <path d="M-4 0.3 L-1.2 3.1 L4.3 -2.7" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
