@@ -229,6 +229,7 @@ npm audit
 | public | Icons, model assets, licenses and the standalone guide |
 | scripts | Build and local development helpers |
 | vite.config.js | Vite and Cloudflare configuration |
+For an illustrated example of the journal and heatmap, open the [standalone guide](public/readme.html).
 
 <p align="center">
   <picture>
@@ -239,4 +240,3 @@ npm audit
 </p>
 
 
-For an illustrated example of the journal and heatmap, open the [standalone guide](public/readme.html).
