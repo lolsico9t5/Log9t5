@@ -232,8 +232,6 @@ npm audit
 
 ## Contributors
 
-## Contributors
-
 <table>
   <tr>
     <td align="center">
