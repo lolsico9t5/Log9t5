@@ -232,6 +232,8 @@ npm audit
 
 ## Contributors
 
+## Contributors
+
 <table>
   <tr>
     <td align="center">
@@ -242,8 +244,8 @@ npm audit
       <sub>@K-aviya-07</sub>
     </td>
     <td align="center">
-      <a href="https://github.com/Copilot">
-        <img src="https://github.com/Copilot.png" width="80px;" alt="Copilot"/><br />
+      <a href="https://github.com/features/copilot">
+        <img src="https://cdn.simpleicons.org/githubcopilot/8b949e" width="80px;" alt="Copilot"/><br />
         <sub><b>Copilot</b></sub>
       </a><br />
       <sub>@Copilot</sub>
