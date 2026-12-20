@@ -230,6 +230,35 @@ npm audit
 | scripts | Build and local development helpers |
 | vite.config.js | Vite and Cloudflare configuration |
 
+## Contributors
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/K-aviya-07">
+        <img src="https://github.com/K-aviya-07.png" width="80px;" alt="Kaviya Dharshini C"/><br />
+        <sub><b>Kaviya Dharshini C</b></sub>
+      </a><br />
+      <sub>@K-aviya-07</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Copilot">
+        <img src="https://github.com/Copilot.png" width="80px;" alt="Copilot"/><br />
+        <sub><b>Copilot</b></sub>
+      </a><br />
+      <sub>@Copilot</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/codex">
+        <img src="https://github.com/codex.png" width="80px;" alt="Codex"/><br />
+        <sub><b>Codex</b></sub>
+      </a><br />
+      <sub>@codex</sub>
+    </td>
+  </tr>
+</table>
+
+
 For an illustrated example of the journal and heatmap, open the [standalone guide](public/readme.html).
 
 <p align="center">
