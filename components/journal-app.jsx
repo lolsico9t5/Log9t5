@@ -700,7 +700,7 @@ export default function JournalApp({user}) {
           {["Today", "Activities", "Checklist", "Habits"].map(navItem)}
           <small>My logs</small>
           {["Gym", "Food", "Water", "Steps", "Mood"].map(navItem)}
-          <button className="navItem" onClick={openSupplements}><Pill size={19} aria-hidden="true" />Supplements</button>
+          <button className="navItem" onClick={openSupplements}><Pill size={17} aria-hidden="true" />Supplements</button>
           <small>History</small>
           {navItem("Progress")}
         </nav>

@@ -255,8 +255,8 @@ a {
   min-height: 210px;
 }
 .loadSheet .upaMark {
-  color: var(--accent);
-  width: 46px;
+  color: var(--ink);
+  width: 72px;
   height: 46px;
 }
 .loadLine {

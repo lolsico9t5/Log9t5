@@ -196,6 +196,7 @@ aside {
   padding: 0 13px;
   color: var(--ink);
   font-size: 0.95rem;
+  font-weight: 400;
 }
 .navItem.active {
   background: var(--soft);
@@ -203,6 +204,7 @@ aside {
   font-weight: 650;
 }
 .navItem svg {
+  flex-shrink: 0;
   stroke-width: 1.7;
 }
 .sideFoot {
@@ -1436,6 +1438,7 @@ dialog fieldset {
 .publicHome{min-height:100dvh;display:grid;grid-template-columns:240px minmax(0,1fr)}
 .publicSidebar{padding:32px 24px;border-right:1px solid var(--line)}
 .publicSidebar nav{display:grid;gap:22px;margin:48px 0}
+.publicSidebar .upaMark{color:var(--ink)}
 .publicSidebar p{color:var(--sub);font-size:14px}
 .publicMain{padding:24px 40px;max-width:1200px;width:100%;margin:auto}
 .publicMain>header{display:flex;justify-content:flex-end;align-items:center;gap:24px}
@@ -1470,4 +1473,4 @@ dialog fieldset {
 .profilePhotoControls label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
 .profilePhotoControls p{width:100%;margin:0}
 .profileClose{position:absolute;right:8px;top:8px;padding:6px}
-@media(max-width:700px){.publicHome{grid-template-columns:1fr}.publicSidebar{padding:16px 20px;border-right:0;border-bottom:1px solid var(--line)}.publicSidebar nav,.publicSidebar p{display:none}.publicMain{padding:20px}.publicIntro{padding:40px 0}.publicFeatures{grid-template-columns:1fr}.publicMain>header{gap:16px}}
+@media(max-width:760px){.publicHome{grid-template-columns:1fr}.publicSidebar{display:block;position:static;height:auto;padding:16px 20px;border-right:0;border-bottom:1px solid var(--line)}.publicSidebar nav,.publicSidebar p{display:none}.publicMain{padding:20px}.publicIntro{padding:40px 0}.publicFeatures{grid-template-columns:1fr}.publicMain>header{gap:16px}}
