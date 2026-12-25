@@ -79,7 +79,12 @@ export function JournalBackup({ j, commit, email, today }) {
               void action(async () => {
                 if (file.size > 4000000)
                   throw Error("Choose a backup smaller than 4 MB.");
-                let value = JSON.parse(await file.text());
+                let value;
+                try {
+                  value = JSON.parse(await file.text());
+                } catch {
+                  throw Error("This file is not a Log95 backup.");
+                }
                 if (value?.format === "log95-encrypted") {
                   if (value.version !== 1 || !isEnvelope(value.envelope))
                     throw Error("Unsupported encrypted backup.");

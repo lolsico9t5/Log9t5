@@ -34,7 +34,7 @@ export function HabitsScreen({
       </div>
       {!j.habits.length && (
         <p className="empty">
-          Add a habit under Menu, Habits. Its yearly record appears here.
+          No habits yet. Add your first one to start a streak.
         </p>
       )}
       {j.habits
