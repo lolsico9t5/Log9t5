@@ -237,6 +237,13 @@ npm audit
 <table>
   <tr>
     <td align="center">
+      <a href="https://github.com/lolsico9t5">
+        <img src="https://github.com/lolsico9t5.png" width="80px;" alt="Benjamin Franklin A"/><br />
+        <sub><b>Benjamin Franklin A</b></sub>
+      </a><br />
+      <sub>@lolsico9t5</sub>
+    </td>
+    <td align="center">
       <a href="https://github.com/K-aviya-07">
         <img src="https://github.com/K-aviya-07.png" width="80px;" alt="Kaviya Dharshini C"/><br />
         <sub><b>Kaviya Dharshini C</b></sub>
@@ -256,6 +263,13 @@ npm audit
         <sub><b>Codex</b></sub>
       </a><br />
       <sub>@codex</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/claude">
+        <img src="https://github.com/claude.png" width="80px;" alt="Claude"/><br />
+        <sub><b>Claude</b></sub>
+      </a><br />
+      <sub>@claude</sub>
     </td>
   </tr>
 </table>
