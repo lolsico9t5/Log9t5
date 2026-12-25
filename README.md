@@ -1,7 +1,6 @@
 # Log95 · Daily journal
 
-<!-- ASSET: Add your banner, screenshot, or demo here when it is ready. -->
-<!-- Example: ![Log95 app preview](assets/log95-preview.png) --><p align="center">
+<p align="center">
   <img src="./public/log95-readme.svg" alt="Log95" width="210" />
 </p>
 
@@ -9,6 +8,12 @@
 
 <p align="center">
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
+</p>
+
+https://github.com/user-attachments/assets/5667e64a-c603-4635-a4fd-f73c4a0c8480
+
+<p align="center">
+  <a href="./docs/log95-demo.mp4">Download the demo video</a>
 </p>
 
 
