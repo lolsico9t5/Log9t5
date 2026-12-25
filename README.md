@@ -2,7 +2,8 @@
 
 <p align="center">
   <img src="./public/log95-banner.svg" alt="Log95" width="100%" />
-
+</p>
+<p align="center">
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
 
