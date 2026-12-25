@@ -2,11 +2,7 @@
 
 <p align="center">
   <img src="./public/log95-banner.svg" alt="Log95" width="100%" />
-</p>
 
-<h1 align="center">Log95 · Daily journal</h1>
-
-<p align="center">
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
 
