@@ -1,7 +1,7 @@
 # Log95 · Daily journal
 
 <p align="center">
-  <img src="./public/log95-readme.svg" alt="Log95" width="210" />
+  <img src="./public/log95-banner.svg" alt="Log95" width="100%" />
 </p>
 
 <h1 align="center">Log95 · Daily journal</h1>
