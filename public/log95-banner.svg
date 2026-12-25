@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Log95">
+  <style>
+          .l-grp { animation: lIn 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
+          .n9-grp { animation: n9In 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
+          .n5-grp { animation: n5In 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
+          .chk-path { stroke-dasharray: 76; animation: chkDraw 4s ease-out 1 both; }
+          .chk-grp { transform-origin: 399px 362px; animation: chkPop 4s ease-out 1 both; }
+          @keyframes lIn {
+            0% { transform: translateX(-44px); opacity: 0; }
+            16%, 91% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(0); opacity: 1; }
+          }
+          @keyframes n9In {
+            0%, 9% { transform: translateY(-22px); opacity: 0; }
+            24%, 91% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 1; }
+          }
+          @keyframes n5In {
+            0%, 15% { transform: translateY(-22px); opacity: 0; }
+            30%, 91% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 1; }
+          }
+          @keyframes chkDraw {
+            0%, 27% { stroke-dashoffset: 76; opacity: 0; }
+            28% { opacity: 1; }
+            40%, 91% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+          }
+          @keyframes chkPop {
+            0%, 37% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            47%, 100% { transform: scale(1); }
+          }
+        </style>
+  <defs><clipPath id="card"><rect x="2" y="2" width="1276" height="416" rx="28"/></clipPath></defs>
+  <rect x="2" y="2" width="1276" height="416" rx="28" fill="#F8F7F4" stroke="#E2E8F0" stroke-width="3"/>
+  <g clip-path="url(#card)" fill="#ECEAE4"><rect x="4" y="194" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="4" y="234" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="4" y="394" width="32" height="32" rx="7" fill-opacity="1"/><rect x="44" y="34" width="32" height="32" rx="7" fill-opacity="1"/><rect x="44" y="74" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="44" y="194" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="44" y="274" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="84" y="-6" width="32" height="32" rx="7" fill-opacity="1"/><rect x="84" y="34" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="84" y="154" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="84" y="274" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="84" y="314" width="32" height="32" rx="7" fill-opacity="1"/><rect x="84" y="394" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="124" y="34" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="124" y="74" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="124" y="154" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="124" y="274" width="32" height="32" rx="7" fill-opacity="1"/><rect x="164" y="-6" width="32" height="32" rx="7" fill-opacity="1"/><rect x="164" y="234" width="32" height="32" rx="7" fill-opacity="1"/><rect x="164" y="274" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="164" y="314" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="164" y="354" width="32" height="32" rx="7" fill-opacity="1"/><rect x="164" y="394" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="204" y="-6" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="204" y="314" width="32" height="32" rx="7" fill-opacity="1"/><rect x="204" y="354" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="244" y="34" width="32" height="32" rx="7" fill-opacity="1"/><rect x="244" y="234" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="284" y="34" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="284" y="154" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="284" y="234" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="284" y="394" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="324" y="114" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="324" y="234" width="32" height="32" rx="7" fill-opacity="1"/><rect x="324" y="354" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="924" y="274" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="924" y="354" width="32" height="32" rx="7" fill-opacity="1"/><rect x="924" y="394" width="32" height="32" rx="7" fill-opacity="1"/><rect x="964" y="-6" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="964" y="314" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1004" y="-6" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1004" y="154" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1004" y="234" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1004" y="274" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1004" y="314" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1004" y="394" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1044" y="74" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1044" y="154" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1044" y="194" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1084" y="114" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1084" y="154" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1084" y="394" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1124" y="-6" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1124" y="34" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1124" y="114" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1124" y="314" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1164" y="-6" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1164" y="74" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1164" y="114" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1164" y="154" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1164" y="234" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1164" y="354" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1164" y="394" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1204" y="-6" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1204" y="154" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1204" y="194" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1204" y="234" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1204" y="354" width="32" height="32" rx="7" fill-opacity="1"/><rect x="1244" y="194" width="32" height="32" rx="7" fill-opacity="0.5"/><rect x="1244" y="274" width="32" height="32" rx="7" fill-opacity="0.75"/><rect x="1244" y="354" width="32" height="32" rx="7" fill-opacity="0.5"/></g>
+  <g transform="translate(330.4 -86.4) scale(1.2)">
+  <g transform="translate(40.96, 40.96) scale(0.84)">
+    <g transform="translate(256, 245) skewX(-16.2) translate(-256, -245)">
+      <g class="l-grp"><path d="M 88 100 L 134 100 Q 144 100 144 110 L 144 332 L 374 332 Q 382 332 382 340 L 382 370 Q 382 390 362 390 L 90 390 Q 64 390 64 364 L 64 124 Q 64 100 88 100 Z" fill="#1F242A" /></g>
+      <g class="n9-grp"><path fill-rule="evenodd" d="M 188 100 L 278 100 Q 298 100 298 120 L 298 288 Q 298 314 272 314 L 172 314 Q 162 314 162 304 L 162 272 Q 162 262 172 262 L 250 262 L 250 232 L 180 232 Q 162 232 162 214 L 162 126 Q 162 100 188 100 Z M 214 150 L 246 150 Q 250 150 250 154 L 250 178 Q 250 182 246 182 L 214 182 Q 210 182 210 178 L 210 154 Q 210 150 214 150 Z" fill="#F49300" /></g>
+      <g class="n5-grp"><path d="M 326 100 L 438 100 Q 448 100 448 110 L 448 138 Q 448 152 434 152 L 364 152 L 364 180 L 422 180 Q 448 180 448 206 L 448 288 Q 448 314 422 314 L 326 314 Q 316 314 316 304 L 316 272 Q 316 262 326 262 L 400 262 L 400 232 L 328 232 Q 316 232 316 220 L 316 110 Q 316 100 326 100 Z" fill="#F49300" /></g>
+      
+    </g>
+    <g class="chk-grp">
+      <path class="chk-path" d="M 374 361 L 392 379 L 427 344" fill="none" stroke="#1EA849" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  </g>
+</svg>
