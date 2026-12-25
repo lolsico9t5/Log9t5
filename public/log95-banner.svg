@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Log95">
   <style>
-          .l-grp { animation: lIn 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
-          .n9-grp { animation: n9In 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
-          .n5-grp { animation: n5In 4s cubic-bezier(0.22, 1, 0.36, 1) 1 both; }
-          .chk-path { stroke-dasharray: 76; animation: chkDraw 4s ease-out 1 both; }
-          .chk-grp { transform-origin: 399px 362px; animation: chkPop 4s ease-out 1 both; }
+          .l-grp { animation: lIn 4.00s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+          .n9-grp { animation: n9In 4.00s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+          .n5-grp { animation: n5In 4.00s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+          .chk-path { stroke-dasharray: 76; animation: chkDraw 4.00s ease-out infinite; }
+          .chk-grp { transform-origin: 399px 362px; animation: chkPop 4.00s ease-out infinite; }
           @keyframes lIn {
             0% { transform: translateX(-44px); opacity: 0; }
             16%, 91% { transform: translateX(0); opacity: 1; }
-            100% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(0); opacity: 0; }
           }
           @keyframes n9In {
             0%, 9% { transform: translateY(-22px); opacity: 0; }
             24%, 91% { transform: translateY(0); opacity: 1; }
-            100% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0; }
           }
           @keyframes n5In {
             0%, 15% { transform: translateY(-22px); opacity: 0; }
             30%, 91% { transform: translateY(0); opacity: 1; }
-            100% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(0); opacity: 0; }
           }
           @keyframes chkDraw {
             0%, 27% { stroke-dashoffset: 76; opacity: 0; }
             28% { opacity: 1; }
             40%, 91% { stroke-dashoffset: 0; opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0; }
           }
           @keyframes chkPop {
             0%, 37% { transform: scale(1); }
