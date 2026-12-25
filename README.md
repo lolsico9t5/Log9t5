@@ -10,9 +10,10 @@
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
 
+https://github.com/user-attachments/assets/5667e64a-c603-4635-a4fd-f73c4a0c8480
+
 <p align="center">
-  <a href="./docs/log95-demo.mp4"><img src="./docs/log95-demo-poster.jpg" alt="Watch the 90-second Log95 demo video" width="720" /></a><br />
-  <a href="./docs/log95-demo.mp4">Watch the 90-second demo</a>
+  <a href="./docs/log95-demo.mp4">Download the demo video</a>
 </p>
 
 
