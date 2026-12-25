@@ -10,7 +10,7 @@
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
 
-https://github.com/user-attachments/assets/5667e64a-c603-4635-a4fd-f73c4a0c8480
+https://github.com/user-attachments/assets/ba6daf18-276c-4250-b0d5-31741ddd7a02
 
 <p align="center">
   <a href="./docs/log95-demo.mp4">Download the demo video</a>
