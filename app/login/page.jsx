@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Wordmark } from "@/components/identity";
 import { LoginAction } from "@/components/login-action";
 import { getAccount, accountOrigin } from "@/lib/account";
+export const metadata = { title: "Log in · Log95" };
 export const dynamic="force-dynamic";
 export default async function Login({ searchParams }) {
   if(await getAccount()) redirect("/");
