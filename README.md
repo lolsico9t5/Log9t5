@@ -8,9 +8,9 @@
 </p>
 <p align="center">
   <a href="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml"><img src="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml/badge.svg?branch=main" alt="Log95 quality checks" /></a>
-  <img src="https://img.shields.io/badge/React-19-b85c00" alt="React 19" />
-  <img src="https://img.shields.io/badge/Next.js-App_Router-b85c00" alt="Next.js App Router" />
-  <img src="https://img.shields.io/badge/Cloudflare-Workers_%2B_D1-b85c00" alt="Cloudflare Workers and D1" />
+  <img src="https://img.shields.io/badge/React-19-b85c00?logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Next.js-App_Router-b85c00?logo=nextdotjs&logoColor=white" alt="Next.js App Router" />
+  <img src="https://img.shields.io/badge/Cloudflare-Workers_%2B_D1-b85c00?logo=cloudflare&logoColor=white" alt="Cloudflare Workers and D1" />
 </p>
 
 https://github.com/user-attachments/assets/ba6daf18-276c-4250-b0d5-31741ddd7a02
@@ -25,6 +25,10 @@ Log95 is a personal journal for planning the day and keeping track of the things
 
 Built for everyday use on a phone or desktop. The Today page shows the activities scheduled or recorded for the selected day, with quick actions for adding something new.
 
+## Why we built it
+
+Keeping track of one day often means opening a separate app for tasks, habits, food, water and workouts. We wanted all of it in one calm place, where you can plan the day and look back on it later.
+
 ## What you can do
 
 <p align="center">
@@ -36,18 +40,18 @@ Built for everyday use on a phone or desktop. The Today page shows the activitie
 
 | Area | Features |
 | --- | --- |
-| Today | See daily totals, scheduled tasks and habits, and recently logged activities. Quickly add a task, meal or water. |
-| Tasks | Set dates, priorities, categories, subtasks and repeating schedules. Edit entries and review completions. |
-| Habits | Choose scheduled days or weekly targets, pause habits, and follow current and longest streaks. |
-| Workouts | Record weighted, bodyweight or timed sets. Save routines, copy sessions, and keep planned or completed workouts. |
-| Meals | Search foods, enter portions, review available nutrient totals, and save meals for reuse. Photo suggestions help identify possible foods. |
-| Water | Log drinks in millilitres and optionally enable reminders while the app is open. |
-| Steps | Log a phone or watch count manually on any device, or estimate steps with motion sensors on supported phones. |
-| Mood and review | Record how you feel and review the day alongside your other entries. |
-| Supplements | Maintain a personal checklist and mark items taken on each date. |
-| Progress | Browse monthly and yearly heatmaps, filter activity categories, and open a date to inspect its entries. |
-| Profile | Edit your display name and photo, view activity statistics, and access account shortcuts. |
-| Settings and backups | Choose a theme, larger text and workout units. Export or restore your journal. |
+| <img src="./docs/icons/app/today.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Today** | See daily totals, scheduled tasks and habits, and recently logged activities. Quickly add a task, meal or water. |
+| <img src="./docs/icons/app/tasks.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Tasks** | Set dates, priorities, categories, subtasks and repeating schedules. Edit entries and review completions. |
+| <img src="./docs/icons/app/habits.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Habits** | Choose scheduled days or weekly targets, pause habits, and follow current and longest streaks. |
+| <img src="./docs/icons/app/workouts.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Workouts** | Record weighted, bodyweight or timed sets. Save routines, copy sessions, and keep planned or completed workouts. |
+| <img src="./docs/icons/app/meals.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Meals** | Search foods, enter portions, review available nutrient totals, and save meals for reuse. Photo suggestions help identify possible foods. |
+| <img src="./docs/icons/app/water.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Water** | Log drinks in millilitres and optionally enable reminders while the app is open. |
+| <img src="./docs/icons/app/steps.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Steps** | Log a phone or watch count manually on any device, or estimate steps with motion sensors on supported phones. |
+| <img src="./docs/icons/app/mood.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Mood&nbsp;and&nbsp;review** | Record how you feel and review the day alongside your other entries. |
+| <img src="./docs/icons/app/supplements.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Supplements** | Maintain a personal checklist and mark items taken on each date. |
+| <img src="./docs/icons/app/progress.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Progress** | Browse monthly and yearly heatmaps, filter activity categories, and open a date to inspect its entries. |
+| <img src="./docs/icons/app/profile.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Profile** | Edit your display name and photo, view activity statistics, and access account shortcuts. |
+| <img src="./docs/icons/app/settings.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Settings** | Choose a theme, larger text and workout units. Export or restore your journal. |
 
 The interface supports light mode, dark mode and the device's theme preference. Mobile navigation keeps Today, Workouts, Meals and Progress within reach, with the remaining sections under More.
 
@@ -108,23 +112,23 @@ Water reminders operate while the journal is open. Live motion-based step estima
 
 The application code is JavaScript with JSX, CSS and SQL. React provides the components and state management.
 
-| Layer | Technology and purpose |
-| --- | --- |
-| Interface | React and React DOM, JavaScript/JSX, plain CSS, Lucide icons, and next-themes for appearance preferences |
-| App structure | Next.js App Router conventions and APIs, implemented on the deployment runtime through Vinext |
-| Build | Vite, the React and React Server Components plugins, and the Cloudflare Vite plugin |
-| Hosting | Cloudflare Workers for server routes and static assets |
-| Database | Cloudflare D1, SQLite-compatible SQL migrations, Drizzle ORM and Drizzle Kit |
-| Google sign-in | Auth.js core and its Google OAuth provider |
-| Email accounts | Custom verification, reset and session handling, Node.js crypto, scrypt password hashing, and random single-use tokens |
-| Email delivery | Nodemailer, installed under the log95-mailer package alias, with Gmail SMTP over TLS |
-| Validation | Zod schemas for journal records and account inputs |
-| Journal encryption | AES-256-GCM with account-specific keys derived using HKDF |
-| Food data | Bundled USDA FNDDS and SR Legacy food data, with an optional FoodData Central API fallback |
-| Food photo suggestions | MediaPipe Tasks Vision, WebAssembly, EfficientNet-Lite0 and Google AIY Food V1 models |
-| Optional cloud photo analysis | OpenAI API, enabled separately through server configuration |
-| Development and releases | Node.js, npm, Git, GitHub, Wrangler and Cloudflare Workers Builds |
-| Checks | ESLint, Node's built-in test runner, SQLite test fixtures, and Playwright/Chromium for browser checks |
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| **Interface** | <img src="./docs/icons/stack/react.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;React<br><img src="./docs/icons/stack/javascript.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;JavaScript&nbsp;and&nbsp;JSX<br><img src="./docs/icons/stack/css.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;CSS<br><img src="./docs/icons/stack/lucide.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Lucide<br>next-themes | Screens, state, icons and appearance preferences |
+| **App structure** | <img src="./docs/icons/stack/nextdotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Next.js&nbsp;App&nbsp;Router<br>Vinext | Next.js conventions and APIs, run on the deployment runtime through Vinext |
+| **Build** | <img src="./docs/icons/stack/vite.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Vite | With the React, React Server Components and Cloudflare Vite plugins |
+| **Hosting** | <img src="./docs/icons/stack/cloudflareworkers.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Cloudflare&nbsp;Workers | Server routes and static assets |
+| **Database** | <img src="./docs/icons/stack/cloudflare.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Cloudflare&nbsp;D1<br><img src="./docs/icons/stack/sqlite.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;SQLite<br><img src="./docs/icons/stack/drizzle.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Drizzle&nbsp;ORM | SQLite-compatible SQL migrations, managed with Drizzle ORM and Drizzle Kit |
+| **Google sign-in** | <img src="./docs/icons/stack/google.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Google&nbsp;OAuth<br>Auth.js | Auth.js core and its Google OAuth provider |
+| **Email accounts** | <img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js&nbsp;crypto | Custom verification, reset and session handling, scrypt password hashing and random single-use tokens |
+| **Email delivery** | <img src="./docs/icons/stack/gmail.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Gmail&nbsp;SMTP<br>Nodemailer | Sent over TLS. Nodemailer is installed under the log95-mailer package alias |
+| **Validation** | <img src="./docs/icons/stack/zod.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Zod | Schemas for journal records and account inputs |
+| **Journal encryption** | AES-256-GCM | Account-specific keys derived using HKDF |
+| **Food data** | USDA FNDDS and SR Legacy | Bundled data, with an optional FoodData Central API fallback |
+| **Food photo suggestions** | <img src="./docs/icons/stack/mediapipe.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;MediaPipe<br><img src="./docs/icons/stack/webassembly.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;WebAssembly<br><img src="./docs/icons/stack/tensorflow.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;TensorFlow&nbsp;Lite | MediaPipe Tasks Vision with the EfficientNet-Lite0 and Google AIY Food V1 models |
+| **Optional cloud photo analysis** | OpenAI API | Enabled separately through server configuration |
+| **Development and releases** | <img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js<br><img src="./docs/icons/stack/npm.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;npm<br><img src="./docs/icons/stack/git.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Git<br><img src="./docs/icons/stack/github.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;GitHub<br><img src="./docs/icons/stack/cloudflare.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Wrangler | Released through Cloudflare Workers Builds |
+| **Checks** | <img src="./docs/icons/stack/eslint.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;ESLint<br><img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js&nbsp;test&nbsp;runner<br><img src="./docs/icons/stack/playwright.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Playwright | Linting, automated tests with SQLite fixtures, and browser checks in Chromium |
 
 Supporting development packages include react-server-dom-webpack, json-rpc-2.0 and raw-body. Runtime package overrides cover fflate, esbuild and workerd. The exact installed dependency versions are recorded in [package-lock.json](package-lock.json), with direct dependencies in [package.json](package.json).
 
@@ -155,12 +159,12 @@ The application includes the following protections.
 - Profile image data is bounded and restricted to JPEG storage after browser conversion.
 - Secrets belong in Cloudflare's environment or ignored local files. Environment files, build output, local databases and temporary test files are excluded from Git.
 
-Checks completed during the December 17, 2026 release work included the following.
+Checks completed during the December 17, 2026 release work, with the automated tests rerun since, included the following.
 
 | Check | Observed result |
 | --- | --- |
 | Lint and production build | Passed |
-| Automated tests | All 17 passed in that release, covering encryption, account data, tokens, passwords, food ranking and profile-photo validation. The suite has since grown to 31 tests, all passing on December 26, 2026 |
+| Automated tests | All 31 passed on December 26, 2026, covering encryption, account data, account linking, journal merging, tokens, passwords, food ranking, photo uploads and step counting support |
 | Dependency audit | npm audit reported zero known vulnerabilities at the time of the check |
 | Account flows | Verification email receipt, password setup and Google account linking were exercised during staging work |
 | Request protections | Unauthenticated journal access, invalid origins, reset-token reuse and sign-out behavior were checked |
