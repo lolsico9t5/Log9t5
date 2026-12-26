@@ -4,7 +4,7 @@
   <img src="./public/log95-banner.svg" alt="Log95" width="100%" />
 </p>
 <p align="center">
-  <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
+  <a href="https://log95.1step4ward.workers.dev/"><img src="./docs/icons/open-live-app.svg" width="216" height="48" alt="Open the live app" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml"><img src="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml/badge.svg?branch=main" alt="Log95 quality checks" /></a>
@@ -44,7 +44,7 @@ Keeping track of one day often means opening a separate app for tasks, habits, f
 | <img src="./docs/icons/app/meals.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Meals** | Search foods, enter portions, review available nutrient totals, and save meals for reuse. Photo suggestions help identify possible foods. |
 | <img src="./docs/icons/app/water.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Water** | Log drinks in millilitres and optionally enable reminders while the app is open. |
 | <img src="./docs/icons/app/steps.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Steps** | Log a phone or watch count manually on any device, or estimate steps with motion sensors on supported phones. |
-| <img src="./docs/icons/app/mood.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Mood&nbsp;and&nbsp;review** | Record how you feel and review the day alongside your other entries. |
+| <img src="./docs/icons/app/mood.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Mood** | Record how you feel and review the day alongside your other entries. |
 | <img src="./docs/icons/app/supplements.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Supplements** | Maintain a personal checklist and mark items taken on each date. |
 | <img src="./docs/icons/app/progress.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Progress** | Browse monthly and yearly heatmaps, filter activity categories, and open a date to inspect its entries. |
 | <img src="./docs/icons/app/profile.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Profile** | Edit your display name and photo, view activity statistics, and access account shortcuts. |

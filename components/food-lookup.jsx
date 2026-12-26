@@ -1,11 +1,47 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Camera, Search, Plus } from "lucide-react";
+// Draws the chosen photo on a canvas, so no page address is built from user input.
+function PhotoPreview({ file }) {
+  const canvas = useRef(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let current = true;
+    createImageBitmap(file)
+      .then((photo) => {
+        const target = canvas.current;
+        if (current && target) {
+          const scale = Math.min(1, 1200 / Math.max(photo.width, photo.height));
+          target.width = Math.max(1, Math.round(photo.width * scale));
+          target.height = Math.max(1, Math.round(photo.height * scale));
+          target
+            .getContext("2d")
+            .drawImage(photo, 0, 0, target.width, target.height);
+          setReady(true);
+        }
+        photo.close();
+      })
+      .catch(() => {
+        if (current) setReady(false);
+      });
+    return () => {
+      current = false;
+    };
+  }, [file]);
+  return (
+    <canvas
+      ref={canvas}
+      className="foodPreview"
+      style={ready ? undefined : { display: "none" }}
+      role="img"
+      aria-label="Selected meal for review"
+    />
+  );
+}
 export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
   const [photo, setPhoto] = useState(initialPhoto),
     [cloud, setCloud] = useState(false),
     [file, setFile] = useState(null),
-    [preview, setPreview] = useState(""),
     [names, setNames] = useState([]),
     [q, setQ] = useState(""),
     [results, setResults] = useState([]),
@@ -26,11 +62,7 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
     setWeights({});
     setEstimate(null);
     setFile(selectedFile);
-    setPreview(selectedFile ? URL.createObjectURL(selectedFile) : "");
   }
-  useEffect(() => () => {
-    if (preview) URL.revokeObjectURL(preview);
-  }, [preview]);
   function searchFor(text, grams = null) {
     setEstimate(grams);
     setQ(text);
@@ -163,14 +195,7 @@ export function FoodLookup({ initialPhoto, recent, favorites, onAdd }) {
               }}
             />
           </label>
-          {preview && (
-            // eslint-disable-next-line @next/next/no-img-element -- Local photo preview uses a browser blob URL.
-            <img
-              className="foodPreview"
-              src={preview}
-              alt="Selected meal for review"
-            />
-          )}
+          {file && <PhotoPreview file={file} />}
           <button type="button" disabled={!file || pending} onClick={analyze}>
             {pending ? "Analyzing photo…" : "Analyze photo"}
           </button>
