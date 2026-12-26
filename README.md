@@ -4,7 +4,7 @@
   <img src="./public/log95-banner.svg" alt="Log95" width="100%" />
 </p>
 <p align="center">
-  <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
+  <a href="https://log95.1step4ward.workers.dev/"><img src="./docs/icons/open-live-app.svg" width="216" height="48" alt="Open the live app" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml"><img src="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml/badge.svg?branch=main" alt="Log95 quality checks" /></a>
@@ -35,7 +35,7 @@ Keeping track of one day often means opening a separate app for tasks, habits, f
   </picture>
 </p>
 
-| Area | Features |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Area&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Features |
 | --- | --- |
 | <img src="./docs/icons/app/today.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Today** | See daily totals, scheduled tasks and habits, and recently logged activities. Quickly add a task, meal or water. |
 | <img src="./docs/icons/app/tasks.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Tasks** | Set dates, priorities, categories, subtasks and repeating schedules. Edit entries and review completions. |
