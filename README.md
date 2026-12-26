@@ -8,9 +8,6 @@
 </p>
 <p align="center">
   <a href="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml"><img src="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml/badge.svg?branch=main" alt="Log95 quality checks" /></a>
-  <img src="https://img.shields.io/badge/React-19-b85c00?logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/Next.js-App_Router-b85c00?logo=nextdotjs&logoColor=white" alt="Next.js App Router" />
-  <img src="https://img.shields.io/badge/Cloudflare-Workers_%2B_D1-b85c00?logo=cloudflare&logoColor=white" alt="Cloudflare Workers and D1" />
 </p>
 
 https://github.com/user-attachments/assets/ba6daf18-276c-4250-b0d5-31741ddd7a02
@@ -110,27 +107,75 @@ Water reminders operate while the journal is open. Live motion-based step estima
 
 ## Technology stack
 
-The application code is JavaScript with JSX, CSS and SQL. React provides the components and state management.
+<table align="center">
+  <tr>
+    <th align="left" width="24%">Interface</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/react.svg" width="44" height="44" alt="" /><br /><sub><b>React</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/javascript.svg" width="44" height="44" alt="" /><br /><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/css.svg" width="44" height="44" alt="" /><br /><sub><b>CSS</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/lucide.svg" width="44" height="44" alt="" /><br /><sub><b>Lucide icons</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="24%">App and build</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/nextdotjs.svg" width="44" height="44" alt="" /><br /><sub><b>Next.js</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/vite.svg" width="44" height="44" alt="" /><br /><sub><b>Vite</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/nodedotjs.svg" width="44" height="44" alt="" /><br /><sub><b>Node.js</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/zod.svg" width="44" height="44" alt="" /><br /><sub><b>Zod</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="24%">Hosting and data</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/cloudflareworkers.svg" width="44" height="44" alt="" /><br /><sub><b>Cloudflare Workers</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/cloudflare.svg" width="44" height="44" alt="" /><br /><sub><b>Cloudflare D1</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/sqlite.svg" width="44" height="44" alt="" /><br /><sub><b>SQLite</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/drizzle.svg" width="44" height="44" alt="" /><br /><sub><b>Drizzle ORM</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="24%">Accounts and privacy</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/google.svg" width="44" height="44" alt="" /><br /><sub><b>Google sign-in</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/gmail.svg" width="44" height="44" alt="" /><br /><sub><b>Gmail SMTP</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/passwords.svg" width="44" height="44" alt="" /><br /><sub><b>scrypt passwords</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/encryption.svg" width="44" height="44" alt="" /><br /><sub><b>AES-256-GCM</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="24%">Food photos and nutrition</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/mediapipe.svg" width="44" height="44" alt="" /><br /><sub><b>MediaPipe</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/tensorflow.svg" width="44" height="44" alt="" /><br /><sub><b>TensorFlow Lite</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/webassembly.svg" width="44" height="44" alt="" /><br /><sub><b>WebAssembly</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/fooddata.svg" width="44" height="44" alt="" /><br /><sub><b>USDA food data</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="24%">Quality and releases</th>
+    <td align="center" width="19%"><img src="./docs/icons/stack/git.svg" width="44" height="44" alt="" /><br /><sub><b>Git</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/eslint.svg" width="44" height="44" alt="" /><br /><sub><b>ESLint</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/playwright.svg" width="44" height="44" alt="" /><br /><sub><b>Playwright</b></sub></td>
+    <td align="center" width="19%"><img src="./docs/icons/stack/githubactions.svg" width="44" height="44" alt="" /><br /><sub><b>GitHub Actions</b></sub></td>
+  </tr>
+</table>
 
-| Layer | Technology | Purpose |
+<details>
+<summary><b>What each part does</b></summary>
+
+| Part | Technology | What it does |
 | --- | --- | --- |
-| **Interface** | <img src="./docs/icons/stack/react.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;React<br><img src="./docs/icons/stack/javascript.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;JavaScript&nbsp;and&nbsp;JSX<br><img src="./docs/icons/stack/css.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;CSS<br><img src="./docs/icons/stack/lucide.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Lucide<br>next-themes | Screens, state, icons and appearance preferences |
-| **App structure** | <img src="./docs/icons/stack/nextdotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Next.js&nbsp;App&nbsp;Router<br>Vinext | Next.js conventions and APIs, run on the deployment runtime through Vinext |
-| **Build** | <img src="./docs/icons/stack/vite.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Vite | With the React, React Server Components and Cloudflare Vite plugins |
-| **Hosting** | <img src="./docs/icons/stack/cloudflareworkers.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Cloudflare&nbsp;Workers | Server routes and static assets |
-| **Database** | <img src="./docs/icons/stack/cloudflare.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Cloudflare&nbsp;D1<br><img src="./docs/icons/stack/sqlite.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;SQLite<br><img src="./docs/icons/stack/drizzle.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Drizzle&nbsp;ORM | SQLite-compatible SQL migrations, managed with Drizzle ORM and Drizzle Kit |
-| **Google sign-in** | <img src="./docs/icons/stack/google.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Google&nbsp;OAuth<br>Auth.js | Auth.js core and its Google OAuth provider |
-| **Email accounts** | <img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js&nbsp;crypto | Custom verification, reset and session handling, scrypt password hashing and random single-use tokens |
-| **Email delivery** | <img src="./docs/icons/stack/gmail.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Gmail&nbsp;SMTP<br>Nodemailer | Sent over TLS. Nodemailer is installed under the log95-mailer package alias |
-| **Validation** | <img src="./docs/icons/stack/zod.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Zod | Schemas for journal records and account inputs |
-| **Journal encryption** | AES-256-GCM | Account-specific keys derived using HKDF |
-| **Food data** | USDA FNDDS and SR Legacy | Bundled data, with an optional FoodData Central API fallback |
-| **Food photo suggestions** | <img src="./docs/icons/stack/mediapipe.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;MediaPipe<br><img src="./docs/icons/stack/webassembly.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;WebAssembly<br><img src="./docs/icons/stack/tensorflow.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;TensorFlow&nbsp;Lite | MediaPipe Tasks Vision with the EfficientNet-Lite0 and Google AIY Food V1 models |
-| **Optional cloud photo analysis** | OpenAI API | Enabled separately through server configuration |
-| **Development and releases** | <img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js<br><img src="./docs/icons/stack/npm.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;npm<br><img src="./docs/icons/stack/git.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Git<br><img src="./docs/icons/stack/github.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;GitHub<br><img src="./docs/icons/stack/cloudflare.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Wrangler | Released through Cloudflare Workers Builds |
-| **Checks** | <img src="./docs/icons/stack/eslint.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;ESLint<br><img src="./docs/icons/stack/nodedotjs.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Node.js&nbsp;test&nbsp;runner<br><img src="./docs/icons/stack/playwright.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;&nbsp;Playwright | Linting, automated tests with SQLite fixtures, and browser checks in Chromium |
+| **Interface** | React and React DOM, JavaScript with JSX, plain CSS, Lucide icons, next-themes | Screens, state and the light, dark or device theme |
+| **App structure** | Next.js App Router through Vinext | Next.js conventions and APIs on the Cloudflare runtime |
+| **Build** | Vite with the React, React Server Components and Cloudflare plugins | Local development and production builds |
+| **Validation** | Zod | Checks journal records and account inputs |
+| **Hosting** | Cloudflare Workers | Server routes and static assets |
+| **Database** | Cloudflare D1, Drizzle ORM and Drizzle Kit | SQLite-compatible storage and SQL migrations |
+| **Google sign-in** | Auth.js core and its Google OAuth provider | Creating an account and logging in with Google |
+| **Email accounts** | Node.js crypto | Verification, reset and sessions, scrypt password hashing and single-use tokens |
+| **Email delivery** | Nodemailer with Gmail SMTP over TLS | Verification and reset emails. Installed under the log95-mailer package alias |
+| **Journal encryption** | AES-256-GCM | Encrypts journals with account-specific keys derived using HKDF |
+| **Food photos** | MediaPipe Tasks Vision, WebAssembly, EfficientNet-Lite0 and Google AIY Food V1 | Suggests foods in the browser |
+| **Nutrition data** | USDA FNDDS and SR Legacy | Bundled food search, with an optional FoodData Central API fallback |
+| **Optional cloud photo analysis** | OpenAI API | Off unless enabled through server configuration |
+| **Checks** | ESLint, Node.js test runner, SQLite fixtures, Playwright with Chromium | Linting, automated tests and browser checks |
+| **Releases** | Git, GitHub Actions, Wrangler, Cloudflare Workers Builds | Checks each change and publishes main |
 
 Supporting development packages include react-server-dom-webpack, json-rpc-2.0 and raw-body. Runtime package overrides cover fflate, esbuild and workerd. The exact installed dependency versions are recorded in [package-lock.json](package-lock.json), with direct dependencies in [package.json](package.json).
+
+</details>
 
 ## Food data and privacy
 
@@ -175,49 +220,87 @@ Checks completed during the December 17, 2026 release work, with the automated t
 
 These results describe the checks performed on that release. They are not a guarantee against every vulnerability, device issue or future dependency problem. Browser emulation also differs from testing on a physical phone.
 
-## Run locally
+## Run it on your own computer
 
-Use Node.js 22.13 or later and npm.
+You only need this to work on the code. To use Log95, [open the live app](https://log95.1step4ward.workers.dev/) in any browser.
+
+**You need** [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 22.13 or later, and a Google OAuth client for sign-in.
+
+**1. Get the code and build it**
 
 ~~~sh
+git clone https://github.com/lolsico9t5/Log9t5.git
+cd Log9t5
 npm ci
 npm run build
 ~~~
 
-Create an ignored .dev.vars file for local configuration. Use development credentials and a local database.
+**2. Allow sign-in from your computer**
 
-| Setting | Purpose |
-| --- | --- |
-| AUTH_URL | The exact origin used to open the app |
-| AUTH_SECRET | A strong random session secret |
-| GOOGLE_CLIENT_ID | Google OAuth Web client ID |
-| GOOGLE_CLIENT_SECRET | Google OAuth client secret |
-| JOURNAL_MASTER_KEY | A separate 32-byte random key encoded as Base64 |
-| LOG95_SMTP_APP_PASSWORD | Gmail app password for the configured support sender |
-| JOURNAL_DATABASE_ID | D1 database ID used when building for a deployment |
-| USDA_API_KEY | Optional food search fallback |
-| OPENAI_API_KEY | Optional cloud food-photo analysis |
-| FOOD_VISION_MODEL | Optional model override for cloud analysis |
+In the [Google Cloud console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type **Web application** and add both redirect addresses. Log95 uses one for creating an account and one for logging in.
 
-The Google client needs the exact callback URL ending in /api/auth/callback/google. Email verification links require an HTTPS origin. Local fixtures or an isolated HTTPS staging environment are needed to exercise that email flow.
+~~~text
+http://localhost:5173/api/auth/callback/google-register
+http://localhost:5173/api/auth/callback/google-login
+~~~
 
-Initialize the local database using the migrations in order.
+**3. Add your settings**
+
+Create a file named `.dev.vars` in the project folder. Git ignores it, so your keys stay on your computer.
+
+~~~ini
+AUTH_URL=http://localhost:5173
+AUTH_SECRET=first-random-key
+JOURNAL_MASTER_KEY=second-random-key
+GOOGLE_CLIENT_ID=your-client-id
+GOOGLE_CLIENT_SECRET=your-client-secret
+~~~
+
+Run this twice to make the two random keys. Use a different one for each.
+
+~~~sh
+node -p "crypto.randomBytes(32).toString('base64')"
+~~~
+
+**4. Create the local database**
+
+Run all four commands in this order. This is needed once.
 
 ~~~sh
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_brave_micromax.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_account_journals.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_password_accounts.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_google_identities.sql
+~~~
+
+**5. Start Log95**
+
+~~~sh
 npm run dev
 ~~~
 
-Open the address printed in the terminal. Keep AUTH_URL and the registered development callback consistent with that address.
+Open <http://localhost:5173> and choose **Create account**. Your entries stay in the local database, separate from the live app.
+
+<details>
+<summary><b>Optional settings</b></summary>
+
+| Setting | Purpose |
+| --- | --- |
+| LOG95_SMTP_APP_PASSWORD | Gmail app password for the configured support sender |
+| USDA_API_KEY | Food search fallback |
+| OPENAI_API_KEY | Cloud food-photo analysis |
+| FOOD_VISION_MODEL | Model override for cloud analysis |
+| JOURNAL_DATABASE_ID | D1 database ID, set in the terminal when building for your own deployment |
+
+Email verification links require an HTTPS address, so email accounts cannot be completed on localhost. Use Google sign-in locally, or an isolated HTTPS staging environment for the email flow.
+
+</details>
 
 ## Build and deploy
 
 The hosted app runs on Cloudflare Workers with a D1 binding named DB. Main is connected to Cloudflare Workers Builds. A successful build and deployment publishes the pushed changes.
 
-For a separate installation, configure your own D1 database ID before building. Apply missing migrations to the intended database in numerical order, and configure secrets through Cloudflare or Wrangler's secret prompts.
+For a separate installation, configure your own D1 database ID before building. Apply missing migrations to the intended database in numerical order, and configure secrets through Cloudflare or Wrangler's secret prompts. Add both Google redirect addresses from step 2 to your OAuth client, using your own domain.
 
 ~~~powershell
 $env:JOURNAL_DATABASE_ID = "YOUR-DATABASE-ID"
