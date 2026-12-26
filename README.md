@@ -6,6 +6,12 @@
 <p align="center">
   <a href="https://log95.1step4ward.workers.dev/"><strong>Open the live app</strong></a>
 </p>
+<p align="center">
+  <a href="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml"><img src="https://github.com/lolsico9t5/Log9t5/actions/workflows/quality.yml/badge.svg?branch=main" alt="Log95 quality checks" /></a>
+  <img src="https://img.shields.io/badge/React-19-b85c00" alt="React 19" />
+  <img src="https://img.shields.io/badge/Next.js-App_Router-b85c00" alt="Next.js App Router" />
+  <img src="https://img.shields.io/badge/Cloudflare-Workers_%2B_D1-b85c00" alt="Cloudflare Workers and D1" />
+</p>
 
 https://github.com/user-attachments/assets/ba6daf18-276c-4250-b0d5-31741ddd7a02
 
@@ -20,6 +26,13 @@ Log95 is a personal journal for planning the day and keeping track of the things
 Built for everyday use on a phone or desktop. The Today page shows the activities scheduled or recorded for the selected day, with quick actions for adding something new.
 
 ## What you can do
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./docs/images/feature-map-phone.webp" />
+    <img src="./docs/images/feature-map.webp" alt="The Log95 phone menu with an arrow to each section: Today, Activities, Tasks, Habits, Workouts, Meals, Water, Steps, Mood, Supplements, Progress, Profile and Settings. The table below describes them." width="100%" />
+  </picture>
+</p>
 
 | Area | Features |
 | --- | --- |
@@ -147,7 +160,7 @@ Checks completed during the December 17, 2026 release work included the followin
 | Check | Observed result |
 | --- | --- |
 | Lint and production build | Passed |
-| Automated tests | All 17 passed, covering encryption, account data, tokens, passwords, food ranking and profile-photo validation |
+| Automated tests | All 17 passed in that release, covering encryption, account data, tokens, passwords, food ranking and profile-photo validation. The suite has since grown to 31 tests, all passing on December 26, 2026 |
 | Dependency audit | npm audit reported zero known vulnerabilities at the time of the check |
 | Account flows | Verification email receipt, password setup and Google account linking were exercised during staging work |
 | Request protections | Unauthenticated journal access, invalid origins, reset-token reuse and sign-out behavior were checked |
@@ -190,6 +203,7 @@ Initialize the local database using the migrations in order.
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_brave_micromax.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_account_journals.sql
 npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_password_accounts.sql
+npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_google_identities.sql
 npm run dev
 ~~~
 
