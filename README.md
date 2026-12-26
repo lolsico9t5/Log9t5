@@ -35,7 +35,7 @@ Keeping track of one day often means opening a separate app for tasks, habits, f
   </picture>
 </p>
 
-| Area | Features |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Area&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Features |
 | --- | --- |
 | <img src="./docs/icons/app/today.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Today** | See daily totals, scheduled tasks and habits, and recently logged activities. Quickly add a task, meal or water. |
 | <img src="./docs/icons/app/tasks.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Tasks** | Set dates, priorities, categories, subtasks and repeating schedules. Edit entries and review completions. |
@@ -44,7 +44,7 @@ Keeping track of one day often means opening a separate app for tasks, habits, f
 | <img src="./docs/icons/app/meals.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Meals** | Search foods, enter portions, review available nutrient totals, and save meals for reuse. Photo suggestions help identify possible foods. |
 | <img src="./docs/icons/app/water.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Water** | Log drinks in millilitres and optionally enable reminders while the app is open. |
 | <img src="./docs/icons/app/steps.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Steps** | Log a phone or watch count manually on any device, or estimate steps with motion sensors on supported phones. |
-| <img src="./docs/icons/app/mood.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Mood** | Record how you feel and review the day alongside your other entries. |
+| <img src="./docs/icons/app/mood.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Mood&nbsp;and&nbsp;review** | Record how you feel and review the day alongside your other entries. |
 | <img src="./docs/icons/app/supplements.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Supplements** | Maintain a personal checklist and mark items taken on each date. |
 | <img src="./docs/icons/app/progress.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Progress** | Browse monthly and yearly heatmaps, filter activity categories, and open a date to inspect its entries. |
 | <img src="./docs/icons/app/profile.svg" width="18" height="18" align="absmiddle" alt="" />&nbsp;&nbsp;**Profile** | Edit your display name and photo, view activity statistics, and access account shortcuts. |
