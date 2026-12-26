@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/identity";
 import { LoginAction } from "@/components/login-action";
 import { accountOrigin } from "@/lib/account";
+export const metadata = { title: "Create account · Log95" };
 export const dynamic="force-dynamic";
 const messages = {
   AlreadyRegistered: "This Google account is already used for a Log95 account. Please log in instead.",

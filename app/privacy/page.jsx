@@ -1,4 +1,5 @@
 import Link from "next/link";
+export const metadata = { title: "Privacy · Log95" };
 export default function Privacy() {
   return <main className="entryPage"><article className="entrySheet"><h1>Your journal and privacy</h1>
     <p>Log95 uses your email to manage your account. Google sign-in uses your Google account identifier to find your journal. Your name, email and available profile picture appear in your private profile.</p>
