@@ -378,6 +378,12 @@ npm audit
 
 For an illustrated example of the journal and heatmap, open the [standalone guide](public/readme.html).
 
+## Copyright
+
+© 2026 Benjamin Franklin A and Kaviya Dharshini C. All rights reserved.
+
+You're welcome to read the code, but please ask before reusing it. Third-party packages, food models, data and logos remain under their own licenses and terms.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./public/1step4ward-dark.svg" />
