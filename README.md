@@ -380,7 +380,7 @@ For an illustrated example of the journal and heatmap, open the [standalone guid
 
 ## Copyright
 
-© 2026 Benjamin Franklin A and Kaviya Dharshini C. All rights reserved.
+© 2026 Benjamin Franklin A. All rights reserved.
 
 You're welcome to read the code, but please ask before reusing it. Third-party packages, food models, data and logos remain under their own licenses and terms.
 
